@@ -9,7 +9,7 @@
   <!-- Google Fonts: Plus Jakarta Sans + Hind Siliguri (Bengali + English Support) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- TailwindCSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -27,10 +27,12 @@
             neonBlue: '#3b82f6',
             neonCyan: '#06b6d4',
             neonPurple: '#8b5cf6',
+            goldVip: '#f59e0b',
           },
           boxShadow: {
             glow: '0 0 25px rgba(59, 130, 246, 0.25)',
             purpleGlow: '0 0 25px rgba(139, 92, 246, 0.25)',
+            vipGlow: '0 0 35px rgba(245, 158, 11, 0.28)',
           }
         }
       }
@@ -52,19 +54,19 @@
 
     /* Glassmorphism & Liquid Panels */
     .glass-panel {
-      background: rgba(15, 22, 40, 0.88);
+      background: rgba(15, 22, 40, 0.90);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     html:not(.dark) .glass-panel {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid rgba(15, 23, 42, 0.08);
       box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
     }
 
     .glass-card {
-      background: linear-gradient(145deg, rgba(22, 31, 56, 0.85), rgba(12, 18, 34, 0.92));
+      background: linear-gradient(145deg, rgba(22, 31, 56, 0.88), rgba(12, 18, 34, 0.94));
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -85,38 +87,78 @@
       box-shadow: 0 12px 28px -8px rgba(59, 130, 246, 0.16);
     }
 
-    /* 3D Button System (Scoped to prevent breaking header & nav pills) */
+    /* 3D TACTILE BUTTON SYSTEM */
     .btn-3d {
       position: relative;
-      border-bottom-width: 3px;
-      border-bottom-color: rgba(2, 6, 23, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom-width: 3.5px !important;
+      border-bottom-style: solid;
+      border-bottom-color: rgba(0, 0, 0, 0.45);
       box-shadow:
-        0 4px 0 rgba(2, 6, 23, 0.42),
-        0 8px 16px -4px rgba(2, 6, 23, 0.45),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
+        0 4px 6px -1px rgba(0, 0, 0, 0.35),
+        0 2px 4px -2px rgba(0, 0, 0, 0.25),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.25);
       transition: all 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      cursor: pointer;
     }
     html:not(.dark) .btn-3d {
-      border-bottom-color: rgba(15, 23, 42, 0.24);
+      border-bottom-color: rgba(15, 23, 42, 0.28);
       box-shadow:
-        0 4px 0 rgba(15, 23, 42, 0.18),
-        0 6px 14px -4px rgba(15, 23, 42, 0.14),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.72);
+        0 4px 6px -1px rgba(15, 23, 42, 0.2),
+        0 2px 4px -2px rgba(15, 23, 42, 0.1),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.6);
     }
     .btn-3d:hover {
-      filter: brightness(1.06);
+      filter: brightness(1.08);
+      transform: translateY(-1.5px);
     }
     .btn-3d:active {
-      transform: translateY(2px);
-      border-bottom-width: 1px;
+      transform: translateY(2px) !important;
+      border-bottom-width: 1px !important;
       box-shadow:
-        0 1px 0 rgba(2, 6, 23, 0.5),
-        0 2px 6px -2px rgba(2, 6, 23, 0.35);
+        0 1px 2px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    }
+
+    /* VIP HOLOGRAPHIC CARD */
+    .vip-card {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(139, 92, 246, 0.22) 50%, rgba(59, 130, 246, 0.22) 100%),
+                  radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.3), transparent 60%);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      box-shadow: 0 16px 40px -10px rgba(245, 158, 11, 0.25), inset 0 0 20px rgba(245, 158, 11, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .vip-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        60deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.08) 45%,
+        rgba(255, 255, 255, 0.18) 50%,
+        rgba(255, 255, 255, 0.08) 55%,
+        transparent 65%
+      );
+      transform: rotate(25deg);
+      animation: vipShine 6s infinite ease-in-out;
+      pointer-events: none;
+    }
+    @keyframes vipShine {
+      0%, 20% { transform: translateY(-100%) rotate(25deg); }
+      60%, 100% { transform: translateY(100%) rotate(25deg); }
     }
 
     /* Inputs */
     .app-input {
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #f8fafc;
     }
@@ -132,7 +174,7 @@
       color: #64748b;
     }
 
-    /* Background Gradients */
+    /* Ambient Gradients */
     .ambient-bg {
       background:
         radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.16), transparent 36%),
@@ -181,14 +223,8 @@
   <header class="sticky top-0 z-50 glass-panel border-b border-slate-200/70 dark:border-white/10">
     <div class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-3 pb-3">
       <div class="flex items-center justify-between gap-2.5">
-        <!-- Left: Global Back Button (Hidden on Home) + Brand Logo -->
+        <!-- Left: Brand Logo (Back button moved below header) -->
         <div class="flex items-center gap-2 min-w-0">
-          <button id="global-back-btn" aria-label="Go Back" style="display: none;"
-            class="h-9 px-3 rounded-xl glass-card inline-flex items-center justify-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-100 hover:text-blue-500 shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-            <span>Back</span>
-          </button>
-
           <button data-nav="/home" class="flex items-center gap-2.5 text-left group focus:outline-none min-w-0">
             <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 p-[1.5px] shadow-glow group-hover:scale-105 transition-transform shrink-0">
               <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center">
@@ -212,7 +248,7 @@
         <!-- Right Controls -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button id="theme-toggle-btn" aria-label="Toggle Dark Mode"
-            class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-blue-500 transition">
+            class="btn-3d w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-blue-500 transition">
             <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
             </svg>
@@ -222,17 +258,18 @@
           </button>
 
           <button id="notif-btn" aria-label="Notifications"
-            class="relative w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-blue-500 transition">
+            class="btn-3d relative w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-blue-500 transition">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
             </svg>
             <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-[10px] font-bold text-white items-center justify-center shadow">0</span>
           </button>
 
+          <!-- 3 DOT MENU BUTTON -->
           <button id="menu-btn" aria-label="Menu"
-            class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-purple-400 transition">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>
+            class="btn-3d w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-purple-400 transition bg-blue-500/10 border-blue-500/30">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>
             </svg>
           </button>
         </div>
@@ -257,6 +294,15 @@
     </div>
   </header>
 
+  <!-- SUB-BAR: GLOBAL BACK BUTTON (Placed a little below top bar, hidden on home) -->
+  <div id="sub-nav-bar" class="hidden max-w-6xl mx-auto px-3.5 sm:px-6 pt-3 pb-1">
+    <button id="global-back-btn" aria-label="Go Back"
+      class="btn-3d h-9 px-3.5 rounded-xl glass-card inline-flex items-center justify-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-100 hover:text-blue-500 bg-slate-200/50 dark:bg-slate-800/60 border border-slate-300 dark:border-white/10">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      <span>ফিরে যান (Back)</span>
+    </button>
+  </div>
+
   <!-- Firebase Warning Banner -->
   <div id="config-warning" class="hidden max-w-6xl mx-auto px-4 pt-3">
     <div class="rounded-2xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 text-xs sm:text-sm text-amber-600 dark:text-amber-300 flex items-start gap-3">
@@ -268,7 +314,7 @@
   </div>
 
   <!-- MAIN ROUTER VIEWPORT -->
-  <main id="app-main" class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-4 pb-safe min-h-[75vh]">
+  <main id="app-main" class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-3 pb-safe min-h-[75vh]">
     <div class="space-y-6 py-2">
       <div class="h-44 rounded-3xl skeleton"></div>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -283,46 +329,61 @@
   <!-- FLOATING PILL BOTTOM NAVIGATION -->
   <nav class="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-md z-40" style="bottom: max(0.75rem, env(safe-area-inset-bottom));">
     <div class="glass-panel rounded-[26px] border border-slate-200/70 dark:border-white/10 shadow-2xl grid grid-cols-4 gap-1.5 px-2 py-1.5">
-      <button data-nav="/home" data-tab="home" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+      <button data-nav="/home" data-tab="home" class="bottom-nav-btn btn-3d flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
         <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span class="text-[11px] font-semibold">Home</span>
       </button>
-      <button data-nav="/apps" data-tab="apps" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+      <button data-nav="/apps" data-tab="apps" class="bottom-nav-btn btn-3d flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
         <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
         <span class="text-[11px] font-semibold">All Apps</span>
       </button>
-      <button data-nav="/code" data-tab="code" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+      <button data-nav="/code" data-tab="code" class="bottom-nav-btn btn-3d flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
         <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         <span class="text-[11px] font-semibold">Code</span>
       </button>
-      <button data-nav="/profile" data-tab="profile" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+      <button data-nav="/profile" data-tab="profile" class="bottom-nav-btn btn-3d flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
         <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span class="text-[11px] font-semibold">Profile</span>
       </button>
     </div>
   </nav>
 
-  <!-- THREE DOT MENU DRAWER -->
+  <!-- THREE DOT MENU DRAWER (MAIN MENU COMPLETELY REMOVED; ONLY CATEGORIES & ACCOUNT REMAIN) -->
   <div id="menu-drawer-overlay" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity">
-    <aside id="menu-drawer" class="fixed top-0 right-0 h-full w-80 max-w-[88vw] glass-panel border-l border-slate-200/20 dark:border-white/10 shadow-2xl overflow-y-auto p-5 flex flex-col justify-start translate-x-full transition-transform duration-300">
-      <div>
-        <div class="flex items-center justify-between mb-5">
-          <span class="text-xs font-bold uppercase tracking-widest text-blue-500 dark:text-blue-400">Navigation Menu</span>
-          <button id="close-menu-btn" aria-label="Close menu" class="w-8 h-8 rounded-xl bg-slate-500/15 hover:bg-slate-500/25 flex items-center justify-center text-slate-500 dark:text-slate-300">
+    <aside id="menu-drawer" class="fixed top-0 right-0 h-full w-84 max-w-[88vw] glass-panel border-l border-slate-200/20 dark:border-white/10 shadow-2xl overflow-y-auto p-5 flex flex-col justify-start translate-x-full transition-transform duration-300">
+      <div class="space-y-5 pb-10">
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200/40 dark:border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
+            <span class="text-xs font-black uppercase tracking-wider text-blue-500 dark:text-blue-400">Navigation Hub</span>
+          </div>
+          <button id="close-menu-btn" aria-label="Close menu" class="btn-3d w-8 h-8 rounded-xl bg-slate-500/15 hover:bg-slate-500/25 flex items-center justify-center text-slate-500 dark:text-slate-300">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
 
-        <div id="drawer-user-box" class="rounded-2xl p-3.5 bg-gradient-to-br from-blue-500/15 to-purple-600/15 border border-blue-500/20 mb-5"></div>
+        <!-- VIP Drawer User Card -->
+        <div id="drawer-user-box" class="rounded-2xl p-3.5 bg-gradient-to-br from-blue-500/15 via-purple-500/15 to-amber-500/10 border border-blue-500/20"></div>
 
-        <div class="mb-5">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-2">Main Menu</p>
-          <div id="drawer-main-links" class="space-y-2 text-sm"></div>
+        <!-- ALL CATEGORIES (Inside 3-Dot Menu) -->
+        <div>
+          <div class="flex items-center justify-between px-1 mb-2.5">
+            <p class="text-[11px] font-black uppercase tracking-wider text-amber-500 dark:text-amber-400 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
+              <span>All Categories</span>
+            </p>
+            <span id="drawer-total-cat-count" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-bold">11 Items</span>
+          </div>
+          <div id="drawer-categories-list" class="space-y-1.5">
+            <!-- Populated Dynamically -->
+          </div>
         </div>
 
-        <div class="mb-5">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-2">Account</p>
-          <div id="drawer-account-links" class="space-y-2 text-sm"></div>
+        <!-- Account Links -->
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1 mb-2">My Account</p>
+          <div id="drawer-account-links" class="space-y-1.5 text-xs"></div>
         </div>
       </div>
     </aside>
@@ -334,11 +395,11 @@
       <div class="px-5 py-4 border-b border-slate-200/30 dark:border-white/10 flex items-center justify-between">
         <div>
           <h3 class="font-bold text-base">Notifications</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Real-time Firebase updates</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Real-time updates</p>
         </div>
         <div class="flex items-center gap-2">
-          <button id="mark-all-read-btn" class="px-2.5 py-1 rounded-xl bg-blue-500/15 text-xs font-semibold text-blue-500">Mark all read</button>
-          <button id="close-notif-btn" aria-label="Close notifications" class="w-8 h-8 rounded-xl bg-slate-500/15 hover:bg-slate-500/25 flex items-center justify-center text-slate-500 dark:text-slate-300">
+          <button id="mark-all-read-btn" class="btn-3d px-2.5 py-1 rounded-xl bg-blue-500/15 text-xs font-semibold text-blue-500">Mark all read</button>
+          <button id="close-notif-btn" aria-label="Close notifications" class="btn-3d w-8 h-8 rounded-xl bg-slate-500/15 hover:bg-slate-500/25 flex items-center justify-center text-slate-500 dark:text-slate-300">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
@@ -347,12 +408,12 @@
     </div>
   </div>
 
-  <!-- GENERAL MODAL -->
+  <!-- GENERAL APP MODAL -->
   <div id="app-modal" class="hidden fixed inset-0 z-[70] bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
     <div id="app-modal-box" class="w-full max-w-lg rounded-3xl glass-panel border border-slate-200/30 dark:border-white/15 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
       <div class="px-5 py-4 border-b border-slate-200/30 dark:border-white/10 flex items-center justify-between shrink-0">
         <h3 id="app-modal-title" class="font-bold text-base"></h3>
-        <button id="close-app-modal" aria-label="Close modal" class="w-8 h-8 rounded-xl bg-slate-500/15 hover:bg-slate-500/25 flex items-center justify-center text-slate-500 dark:text-slate-300">
+        <button id="close-app-modal" aria-label="Close modal" class="btn-3d w-8 h-8 rounded-xl bg-slate-500/15 hover:bg-slate-500/25 flex items-center justify-center text-slate-500 dark:text-slate-300">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -362,7 +423,7 @@
 
   <!-- FULLSCREEN SCREENSHOT LIGHTBOX -->
   <div id="lightbox-modal" class="hidden fixed inset-0 z-[80] bg-black/95 flex items-center justify-center p-4">
-    <button id="close-lightbox" aria-label="Close preview" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
+    <button id="close-lightbox" aria-label="Close preview" class="btn-3d absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
     </button>
     <img id="lightbox-img" src="" alt="Screenshot preview" class="max-w-full max-h-[90vh] rounded-2xl object-contain shadow-2xl" />
@@ -380,7 +441,11 @@
       signInWithEmailAndPassword,
       signOut,
       onAuthStateChanged,
-      updateProfile
+      updateProfile,
+      updateEmail,
+      updatePassword,
+      reauthenticateWithCredential,
+      EmailAuthProvider
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getDatabase,
@@ -440,22 +505,19 @@
       refresh: `<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>`,
       box: `<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>`,
       user: `<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
+      key: `<path d="m21 2-2 2m-1.5 1.5L14 9l-3-3 2.5-2.5a2.12 2.12 0 0 1 3 0l4.5 4.5z"/><circle cx="7.5" cy="16.5" r="4.5"/><path d="m11 13 5-5m-1 3 2 2"/>`,
+      mail: `<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>`,
+      edit: `<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>`,
       login: `<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/>`,
       logout: `<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>`,
-      userPlus: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>`,
-      info: `<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>`,
-      fileText: `<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>`,
       share: `<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>`,
       copy: `<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`,
       playFilled: `<polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/>`,
-      send: `<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>`,
-      image: `<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>`,
       rocket: `<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>`,
       checkCircle: `<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>`,
       xCircle: `<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>`,
       alertTriangle: `<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/>`,
-      search: `<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`,
-      folder: `<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>`
+      info: `<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>`
     };
 
     function icon(name, cls = "w-4 h-4") {
@@ -821,14 +883,15 @@
       clearTimeout(state.renderDebounceTimer);
       state.renderDebounceTimer = setTimeout(() => {
         if (!force && state.hasRenderedOnce && isUserEditingForm()) return;
-        renderRoute(false);
+        renderRoute();
+        renderDrawerCategories();
         state.hasRenderedOnce = true;
       }, state.hasRenderedOnce ? 80 : 120);
     }
 
     function attachRealtimeListeners() {
       if (!state.firebaseReady) {
-        renderRoute(true);
+        renderRoute();
         return;
       }
 
@@ -859,10 +922,11 @@
             const snap = await get(userRef);
             if (!snap.exists()) {
               const newProfile = {
-                name: user.displayName || user.email?.split("@")[0] || "User",
+                name: user.displayName || user.email?.split("@")[0] || "VIP Member",
                 email: user.email || "",
                 photo: user.photoURL || "",
-                role: "user",
+                role: "vip",
+                vip_status: "VIP ELITE",
                 created_at: Date.now()
               };
               await set(userRef, newProfile);
@@ -887,7 +951,7 @@
       });
     }
 
-    // HASH SPA ROUTING (PREVENTS 404 ON REFRESH)
+    // SPA ROUTING
     function getCurrentRoute() {
       const hash = window.location.hash || "#/home";
       const clean = hash.startsWith("#") ? hash.slice(1) : hash;
@@ -923,13 +987,16 @@
       }
     }
 
-    document.getElementById("global-back-btn").addEventListener("click", goBack);
-    window.addEventListener("hashchange", () => renderRoute(true));
+    document.getElementById("global-back-btn")?.addEventListener("click", goBack);
+    window.addEventListener("hashchange", () => renderRoute());
 
     function updateHeaderAndNavUI(path) {
       const isHome = path === "/home";
-      const backBtn = document.getElementById("global-back-btn");
-      backBtn.style.display = isHome ? "none" : "inline-flex";
+      // Sub-bar back button visibility (placed below header)
+      const subNavBar = document.getElementById("sub-nav-bar");
+      if (subNavBar) {
+        subNavBar.classList.toggle("hidden", isHome);
+      }
 
       document.querySelectorAll(".bottom-nav-btn").forEach((btn) => {
         const tab = btn.dataset.tab;
@@ -946,13 +1013,40 @@
       });
     }
 
+    // DRAWER CATEGORIES RENDERER (Categories inside 3-Dot Menu)
+    function renderDrawerCategories() {
+      const catListEl = document.getElementById("drawer-categories-list");
+      if (!catListEl) return;
+
+      const allItems = getAllApprovedItems();
+      const catCounts = {};
+      allItems.forEach((it) => {
+        if (it.category) catCounts[it.category] = (catCounts[it.category] || 0) + 1;
+      });
+
+      catListEl.innerHTML = CATEGORIES.map((cat) => {
+        const count = catCounts[cat.id] || 0;
+        return `
+          <button data-cat-filter="${escapeHTML(cat.id)}" class="btn-3d w-full text-left px-3 py-2 rounded-xl glass-card flex items-center justify-between group hover:border-amber-500/40">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="${cat.color} group-hover:scale-110 transition-transform">${icon(cat.icon, "w-4 h-4")}</span>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">${escapeHTML(cat.name)}</span>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-300">
+              ${count}
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
     // UI RENDERERS
     function renderBadge(item) {
       if (isPaidItem(item)) {
-        const price = Number(item.price) > 0 ? `৳${escapeHTML(item.price)}` : "PAID";
-        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-gradient-to-r from-pink-500/20 to-orange-500/20 text-amber-500 dark:text-amber-300 border border-amber-500/30">${icon("crown", "w-3 h-3")}<span>${price}</span></span>`;
+        const price = Number(item.price) > 0 ? `৳${escapeHTML(item.price)}` : "VIP";
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-400 border border-amber-500/40">${icon("crown", "w-3 h-3 text-amber-400")}<span>${price}</span></span>`;
       }
-      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">FREE</span>`;
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 border border-emerald-500/30">FREE</span>`;
     }
 
     function renderMediaThumb(url, title, sizeClass = "w-14 h-14") {
@@ -975,20 +1069,20 @@
       if (isPaid && !unlocked) {
         btnHTML = `
           <button data-direct-download="${escapeHTML(item.id)}" data-item-type="${escapeHTML(item.contentType)}"
-            class="btn-3d mt-2.5 w-full py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-600 to-orange-500 text-white inline-flex items-center justify-center gap-1.5">
+            class="btn-3d mt-2.5 w-full py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-600 to-orange-500 text-white inline-flex items-center justify-center gap-1.5 shadow-md">
             ${icon("crown", "w-3.5 h-3.5")}
             <span>Buy ${item.price ? "৳" + escapeHTML(item.price) : "Now"}</span>
           </button>`;
       } else if (hasLink) {
         btnHTML = `
           <button data-direct-download="${escapeHTML(item.id)}" data-item-type="${escapeHTML(item.contentType)}"
-            class="btn-3d mt-2.5 w-full py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 inline-flex items-center justify-center gap-1.5">
+            class="btn-3d mt-2.5 w-full py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 inline-flex items-center justify-center gap-1.5 shadow-md">
             ${icon("download", "w-3.5 h-3.5")}
             <span>Download</span>
           </button>`;
       } else {
         btnHTML = `
-          <button class="btn-3d mt-2.5 w-full py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white">
+          <button class="btn-3d mt-2.5 w-full py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md">
             View Details
           </button>`;
       }
@@ -1044,7 +1138,7 @@
               <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${escapeHTML(dev.name)} • v${escapeHTML(item.version || "1.0")}</p>
               <div class="flex items-center justify-between mt-2 text-xs text-slate-500 dark:text-slate-400">
                 <span class="flex items-center gap-1 text-amber-500 dark:text-amber-400 font-semibold">${icon("star", "w-3.5 h-3.5")} ${item.ratingData.avg > 0 ? item.ratingData.avg : "New"}</span>
-                <span class="font-semibold text-blue-500 dark:text-blue-400">${isPaid ? "৳" + escapeHTML(item.price || "0") : "Free"}</span>
+                <span class="font-bold text-blue-500 dark:text-blue-400">${isPaid ? "৳" + escapeHTML(item.price || "0") : "Free"}</span>
               </div>
             </div>
           </div>
@@ -1088,10 +1182,10 @@
             <div class="flex items-center justify-between mt-2 text-[11px] text-slate-500 dark:text-slate-400">
               <span class="flex items-center gap-1 text-amber-500 dark:text-amber-400 font-semibold">${icon("star", "w-3 h-3")} ${item.ratingData.avg > 0 ? item.ratingData.avg : "New"}</span>
               ${hasLink && (!isPaid || unlocked)
-                ? `<button data-direct-download="${escapeHTML(item.id)}" data-item-type="${escapeHTML(item.contentType)}" class="btn-3d px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold inline-flex items-center gap-1">${icon("download", "w-3 h-3")} Download</button>`
+                ? `<button data-direct-download="${escapeHTML(item.id)}" data-item-type="${escapeHTML(item.contentType)}" class="btn-3d px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold inline-flex items-center gap-1">${icon("download", "w-3 h-3")} Download</button>`
                 : isPaid && !unlocked
-                ? `<button data-direct-download="${escapeHTML(item.id)}" data-item-type="${escapeHTML(item.contentType)}" class="btn-3d px-2.5 py-1 rounded-lg bg-gradient-to-r from-pink-600 to-orange-500 text-white font-bold inline-flex items-center gap-1">${icon("crown", "w-3 h-3")} Buy ৳${escapeHTML(item.price || "0")}</button>`
-                : `<button class="btn-3d px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold">Open →</button>`}
+                ? `<button data-direct-download="${escapeHTML(item.id)}" data-item-type="${escapeHTML(item.contentType)}" class="btn-3d px-3 py-1 rounded-lg bg-gradient-to-r from-pink-600 to-orange-500 text-white font-bold inline-flex items-center gap-1">${icon("crown", "w-3 h-3")} Buy ৳${escapeHTML(item.price || "0")}</button>`
+                : `<button class="btn-3d px-3 py-1 rounded-lg bg-blue-600 text-white font-bold">Open →</button>`}
             </div>
           </div>
         </div>
@@ -1103,9 +1197,6 @@
       const apps = getCollectionItems("app", true);
       const codes = getCollectionItems("code", true);
       const scripts = getCollectionItems("script", true);
-      const pixellabs = getCollectionItems("pixellab", true);
-      const prompts = getCollectionItems("prompt", true);
-      const allApproved = getAllApprovedItems();
 
       const banners = Object.entries(state.banners || {})
         .map(([id, b]) => ({ id, ...b }))
@@ -1113,30 +1204,9 @@
       const bannerEnabled = state.settings?.banner_enabled !== false;
 
       const featuredAppId = state.settings?.featured_app_id;
-      const featuredApps = apps.filter((a) => a.featured === true || a.id === featuredAppId);
       const trendingApps = [...apps].sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0)).slice(0, 10);
-      const latestApps = [...apps].slice(0, 10);
-
-      const catCounts = {};
-      allApproved.forEach((item) => {
-        if (item.category) catCounts[item.category] = (catCounts[item.category] || 0) + 1;
-      });
 
       let html = `<div class="space-y-7 page-enter">`;
-
-      if (allApproved.length === 0 && banners.length === 0) {
-        html += `
-          <div class="glass-card rounded-3xl p-8 text-center">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-500/15 text-blue-500 dark:text-blue-400 flex items-center justify-center mb-4">
-              ${icon("rocket", "w-8 h-8")}
-            </div>
-            <h2 class="text-xl font-extrabold">Welcome to Shakib Official Modder</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-2">
-              All approved apps, games, code, and resources will automatically synchronize here in real time.
-            </p>
-          </div>
-        `;
-      }
 
       if (bannerEnabled && banners.length > 0) {
         html += `
@@ -1147,7 +1217,7 @@
                   <img src="${escapeHTML(safeUrl(b.image))}" alt="${escapeHTML(b.title)}" class="w-full h-full object-cover" />
                   <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent flex items-end p-5">
                     <div>
-                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/30 text-blue-200 border border-blue-400/30 backdrop-blur">FEATURED</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-blue-500/30 text-blue-200 border border-blue-400/30 backdrop-blur">FEATURED</span>
                       <h3 class="text-lg sm:text-2xl font-extrabold text-white mt-1.5">${escapeHTML(b.title)}</h3>
                     </div>
                   </div>
@@ -1155,12 +1225,31 @@
               `).join("")}
             </div>
             ${banners.length > 1 ? `
-              <button id="banner-prev" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 text-white flex items-center justify-center backdrop-blur hover:bg-black/75">‹</button>
-              <button id="banner-next" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 text-white flex items-center justify-center backdrop-blur hover:bg-black/75">›</button>
+              <button id="banner-prev" aria-label="Previous slide" class="btn-3d absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 text-white flex items-center justify-center backdrop-blur hover:bg-black/75">‹</button>
+              <button id="banner-next" aria-label="Next slide" class="btn-3d absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 text-white flex items-center justify-center backdrop-blur hover:bg-black/75">›</button>
             ` : ""}
           </section>
         `;
       }
+
+      // Quick Categories Bar that opens the 3-Dot Drawer
+      html += `
+        <section class="glass-card rounded-2xl p-3 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center">
+              ${icon("crown", "w-5 h-5")}
+            </div>
+            <div>
+              <h3 class="text-xs sm:text-sm font-extrabold">All Store Categories</h3>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400">Available inside the 3-dot menu icon</p>
+            </div>
+          </div>
+          <button id="open-cat-drawer-btn" class="btn-3d px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 shadow-md">
+            <span>View All</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </section>
+      `;
 
       if (apps.length > 0) {
         html += `
@@ -1179,24 +1268,6 @@
         `;
       }
 
-      html += `
-        <section>
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-base sm:text-lg font-extrabold">Categories</h2>
-            <span class="text-xs text-slate-500 dark:text-slate-400">${allApproved.length} approved items</span>
-          </div>
-          <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2">
-            ${CATEGORIES.map((cat) => `
-              <button data-cat-filter="${escapeHTML(cat.id)}" class="btn-3d glass-card shrink-0 px-3.5 py-2 rounded-2xl flex items-center gap-2 text-xs font-semibold hover:border-blue-500/50">
-                <span class="${cat.color}">${icon(cat.icon, "w-4 h-4")}</span>
-                <span>${escapeHTML(cat.name)}</span>
-                ${catCounts[cat.id] ? `<span class="px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-500 dark:text-blue-400 text-[10px]">${catCounts[cat.id]}</span>` : ""}
-              </button>
-            `).join("")}
-          </div>
-        </section>
-      `;
-
       if (codes.length > 0) {
         html += `
           <section>
@@ -1209,20 +1280,6 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               ${codes.slice(0, 6).map((c) => renderCodeCard(c)).join("")}
-            </div>
-          </section>
-        `;
-      }
-
-      if (featuredApps.length > 0) {
-        html += `
-          <section>
-            <h2 class="text-base sm:text-lg font-extrabold mb-3 flex items-center gap-2">
-              <span class="text-amber-400">${icon("star", "w-5 h-5")}</span>
-              <span>Featured Apps</span>
-            </h2>
-            <div class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2 snap-x">
-              ${featuredApps.map((a) => renderAppCard(a, true)).join("")}
             </div>
           </section>
         `;
@@ -1259,42 +1316,14 @@
         `;
       }
 
-      if (pixellabs.length > 0) {
-        html += `
-          <section>
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
-                <span class="text-pink-400">${icon("palette", "w-5 h-5")}</span>
-                <span>PixelLab PLP Files</span>
-              </h2>
-              <button data-nav="/pixellab" class="btn-3d px-3 py-1 rounded-xl bg-blue-500/15 text-xs font-bold text-blue-500 dark:text-blue-400">See all →</button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              ${pixellabs.slice(0, 6).map((p) => renderGenericResourceCard(p, "PixelLab PLP")).join("")}
-            </div>
-          </section>
-        `;
-      }
-
-      if (prompts.length > 0) {
-        html += `
-          <section>
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
-                <span class="text-violet-400">${icon("sparkles", "w-5 h-5")}</span>
-                <span>AI Prompts</span>
-              </h2>
-              <button data-nav="/ai_prompt" class="btn-3d px-3 py-1 rounded-xl bg-blue-500/15 text-xs font-bold text-blue-500 dark:text-blue-400">See all →</button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              ${prompts.slice(0, 6).map((p) => renderGenericResourceCard(p, "AI Prompt")).join("")}
-            </div>
-          </section>
-        `;
-      }
-
       html += `</div>`;
-      return { html, afterRender: () => initBannerSlider(banners.length) };
+      return {
+        html,
+        afterRender: () => {
+          initBannerSlider(banners.length);
+          document.getElementById("open-cat-drawer-btn")?.addEventListener("click", openMenuDrawer);
+        }
+      };
     }
 
     function initBannerSlider(count) {
@@ -1359,7 +1388,7 @@
         afterRender: () => {
           document.getElementById("catalog-cat-select")?.addEventListener("change", (e) => {
             state.activeCategory = e.target.value;
-            renderRoute(true);
+            renderRoute();
           });
         }
       };
@@ -1419,18 +1448,6 @@
         };
       }
 
-      const isOwnerOrAdmin = state.currentUser && (item.publisherId === state.currentUser.uid || state.userProfile?.role === "admin");
-      if (!isApprovedItem(item) && !isOwnerOrAdmin) {
-        return {
-          html: `
-            <div class="glass-card rounded-3xl p-8 text-center page-enter border border-amber-500/30">
-              <h2 class="text-lg font-extrabold text-amber-500">Access Denied — Pending Admin Approval</h2>
-              <button data-nav="/home" class="btn-3d mt-5 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Return Home</button>
-            </div>
-          `
-        };
-      }
-
       const dev = getDeveloperInfo(item.publisherId, item.developer_name);
       const isPaid = isPaidItem(item);
       const purchase = isPaid ? getUserPurchaseForContent(item.id) : null;
@@ -1444,8 +1461,6 @@
       const tgLink = safeUrl(item.telegram_link);
       const psLink = safeUrl(item.playstore_link);
       const categoryLabel = item.category || CONTENT_COLLECTIONS[item.contentType]?.label || "Apps";
-
-      const promptData = item.prompt_content || item.prompt || item.content || "";
 
       let primaryActionHTML = "";
       if (isPaid && !paymentVerified) {
@@ -1461,7 +1476,7 @@
           `;
         } else {
           primaryActionHTML = `
-            <button id="buy-now-btn" class="btn-3d w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-pink-600 via-rose-500 to-orange-500 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5">
+            <button id="buy-now-btn" class="btn-3d w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-pink-600 via-rose-500 to-orange-500 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg">
               ${icon("crown", "w-5 h-5")}
               <span>Buy Now — ৳${escapeHTML(item.price || "0")} (bKash / Nagad)</span>
             </button>
@@ -1469,7 +1484,7 @@
         }
       } else if (hasDownloadLink) {
         primaryActionHTML = `
-          <button id="download-btn" class="btn-3d w-full py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5">
+          <button id="download-btn" class="btn-3d w-full py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg">
             ${icon("download", "w-5 h-5")}
             <span>Download Now</span>
           </button>
@@ -1483,15 +1498,15 @@
               ${heroCover ? `<img src="${escapeHTML(heroCover)}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover" />` : ""}
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-slate-950/35"></div>
               <div class="absolute top-3 right-3 flex items-center gap-2">
-                <button id="fav-toggle-btn" class="w-9 h-9 rounded-full bg-black/55 backdrop-blur-md text-white flex items-center justify-center ${fav ? "text-rose-500" : ""}">
+                <button id="fav-toggle-btn" class="btn-3d w-9 h-9 rounded-full bg-black/55 backdrop-blur-md text-white flex items-center justify-center ${fav ? "text-rose-500" : ""}">
                   ${fav ? icon("heartFilled", "w-4 h-4 text-rose-500") : icon("heart", "w-4 h-4")}
                 </button>
-                <button id="hero-share-btn" class="w-9 h-9 rounded-full bg-black/55 backdrop-blur-md text-white flex items-center justify-center">
+                <button id="hero-share-btn" class="btn-3d w-9 h-9 rounded-full bg-black/55 backdrop-blur-md text-white flex items-center justify-center">
                   ${icon("share", "w-4 h-4")}
                 </button>
               </div>
               ${previewVideo ? `
-                <a href="${escapeHTML(previewVideo)}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/60 border-2 border-emerald-400 text-white flex items-center justify-center">
+                <a href="${escapeHTML(previewVideo)}" target="_blank" rel="noopener noreferrer" class="btn-3d absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/60 border-2 border-emerald-400 text-white flex items-center justify-center">
                   ${icon("playFilled", "w-6 h-6 ml-0.5")}
                 </a>
               ` : ""}
@@ -1533,16 +1548,6 @@
               <div class="grid ${tgLink && psLink ? "grid-cols-2" : "grid-cols-1"} gap-2.5">
                 ${tgLink ? `<a href="${escapeHTML(tgLink)}" target="_blank" class="btn-3d glass-card rounded-2xl py-3 text-center font-bold text-xs">Telegram Channel</a>` : ""}
                 ${psLink ? `<a href="${escapeHTML(psLink)}" target="_blank" class="btn-3d glass-card rounded-2xl py-3 text-center font-bold text-xs text-emerald-400">Play Store</a>` : ""}
-              </div>
-            ` : ""}
-
-            ${item.contentType === "prompt" && promptData && (!isPaid || paymentVerified) ? `
-              <div class="glass-card rounded-3xl p-5">
-                <div class="flex items-center justify-between mb-2">
-                  <h2 class="font-bold text-sm">AI Prompt Content</h2>
-                  <button id="copy-prompt-btn" class="btn-3d px-3 py-1 rounded-xl bg-purple-600 text-white text-xs font-bold">Copy Prompt</button>
-                </div>
-                <pre class="whitespace-pre-wrap text-xs bg-slate-950 p-4 rounded-xl text-slate-200">${escapeHTML(promptData)}</pre>
               </div>
             ` : ""}
 
@@ -1607,42 +1612,81 @@
       };
     }
 
-    // PAYMENT MODAL (bKash & Nagad)
+    // PAYMENT MODAL (bKash & Nagad - With Detailed Bengali Instructions & Tactile 3D Buttons)
     function openPaymentModal(item) {
       const priceBDT = item.price ? escapeHTML(item.price) : "0";
       let selectedMethod = "bKash";
 
-      openModal(`Pay with bKash / Nagad`, `
-        <div class="space-y-4 text-sm">
-          <div class="rounded-2xl bg-gradient-to-r from-pink-500/10 to-orange-500/10 border border-pink-500/25 p-4 flex justify-between items-center">
-            <span class="font-bold truncate">${escapeHTML(item.title)}</span>
-            <span class="text-base font-extrabold text-amber-400">৳${priceBDT} BDT</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" id="pay-select-bkash" class="btn-3d p-3 rounded-2xl border border-pink-500 bg-pink-500/20 text-left font-bold text-xs">bKash (Send Money)</button>
-            <button type="button" id="pay-select-nagad" class="btn-3d p-3 rounded-2xl border border-white/10 text-left font-bold text-xs">Nagad (Send Money)</button>
-          </div>
-
-          <div id="payment-number-display" class="p-4 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex justify-between items-center">
-            <div>
-              <div class="text-[11px] font-bold text-pink-400">bKash Personal Number:</div>
-              <div class="text-base font-extrabold select-all">${escapeHTML(PAYMENT_CONFIG.bkashNumber)}</div>
+      openModal(`পেমেন্ট নির্দেশিকা (bKash / Nagad)`, `
+        <div class="space-y-4 text-xs sm:text-sm">
+          <!-- Item & Price Overview -->
+          <div class="rounded-2xl bg-gradient-to-r from-pink-500/15 via-rose-500/10 to-orange-500/15 border border-pink-500/30 p-3.5 sm:p-4 flex justify-between items-center">
+            <div class="min-w-0 pr-2">
+              <span class="text-[10px] font-bold text-slate-400 block uppercase">আইটেমের নামঃ</span>
+              <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white truncate block">${escapeHTML(item.title)}</span>
             </div>
-            <button type="button" id="copy-pay-num" class="btn-3d px-3 py-1.5 rounded-xl bg-pink-600 text-white text-xs font-bold">Copy</button>
+            <div class="text-right shrink-0">
+              <span class="text-[10px] font-bold text-slate-400 block uppercase">পরিশোধের পরিমাণঃ</span>
+              <span class="text-base sm:text-lg font-black text-amber-400">৳${priceBDT} BDT</span>
+            </div>
           </div>
 
+          <!-- Method Selector Buttons (3D) -->
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">পেমেন্ট মেথড নির্বাচন করুনঃ</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="pay-select-bkash" class="btn-3d p-3 rounded-2xl border border-pink-500 bg-pink-500/25 text-left font-bold text-xs flex items-center justify-between">
+                <span>bKash (সেন্ড মানি)</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+              </button>
+              <button type="button" id="pay-select-nagad" class="btn-3d p-3 rounded-2xl border border-slate-300 dark:border-white/10 opacity-70 text-left font-bold text-xs flex items-center justify-between">
+                <span>Nagad (সেন্ড মানি)</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Payment Number Display -->
+          <div id="payment-number-display" class="p-3.5 sm:p-4 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex justify-between items-center">
+            <div>
+              <div class="text-[11px] font-bold text-pink-400">bKash Personal Number (Send Money):</div>
+              <div class="text-base sm:text-lg font-black tracking-wide text-slate-900 dark:text-white select-all mt-0.5">${escapeHTML(PAYMENT_CONFIG.bkashNumber)}</div>
+            </div>
+            <button type="button" id="copy-pay-num" class="btn-3d px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-black inline-flex items-center gap-1.5 shadow-md">
+              ${icon("copy", "w-3.5 h-3.5")}
+              <span>কপি করুন</span>
+            </button>
+          </div>
+
+          <!-- Step by Step Instructions in Bengali -->
+          <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/10 p-3.5 space-y-2">
+            <div class="font-extrabold text-xs text-amber-500 dark:text-amber-400 flex items-center gap-1.5">
+              ${icon("info", "w-4 h-4")}
+              <span>কীভাবে টাকা পাঠাবেন? (বিস্তারিত সহজ নিয়মাবলী)</span>
+            </div>
+            <ol class="list-decimal list-inside space-y-1.5 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+              <li>আপনার <strong class="text-pink-400" id="step-method-name">bKash</strong> অ্যাপ ওপেন করুন অথবা USSD ডায়াল কোড ব্যবহার করুন।</li>
+              <li>মেনু থেকে অবশ্যই <strong class="text-amber-400">"Send Money" (সেন্ড মানি)</strong> অপশন সিলেক্ট করুন।</li>
+              <li>প্রাপক নাম্বারে উপরে দেওয়া পার্সোনাল নাম্বারটি (<strong class="text-slate-900 dark:text-white select-all" id="step-number-text">${escapeHTML(PAYMENT_CONFIG.bkashNumber)}</strong>) প্রবেশ করান।</li>
+              <li>টাকার পরিমাণ এর ঘরে ঠিক <strong class="text-emerald-400">৳${priceBDT}</strong> টাকা লিখে পিন দিয়ে কনফার্ম করুন।</li>
+              <li>টাকা পাঠানো সম্পন্ন হলে প্রাপ্ত ফিরতি SMS বা স্টেটমেন্ট থেকে <strong class="text-cyan-400">Transaction ID (TrxID)</strong> কপি করে নিন।</li>
+              <li>নিচের বক্সে আপনার বিকাশ/নগদ নাম্বার এবং প্রাপ্ত TrxID লিখে সাবমিট করুন। এডমিন যাচাই করে স্বয়ংক্রিয়ভাবে ডাউনলোড আনলক করবেন।</li>
+            </ol>
+          </div>
+
+          <!-- Submission Form -->
           <form id="payment-form" class="space-y-3">
             <div>
-              <label class="block text-xs font-bold mb-1">Your Sender Number</label>
-              <input id="sender-num" type="tel" pattern="[0-9]{11}" placeholder="01XXXXXXXXX" required class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
+              <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-200">যে নাম্বার থেকে টাকা পাঠিয়েছেন (Sender Number)</label>
+              <input id="sender-num" type="tel" pattern="[0-9]{11}" placeholder="01XXXXXXXXX" required class="w-full rounded-xl app-input px-3.5 py-2.5 text-xs font-semibold" />
             </div>
             <div>
-              <label class="block text-xs font-bold mb-1">Transaction ID (TrxID)</label>
-              <input id="trx-id" type="text" placeholder="e.g. BL84K9X2MP" required class="w-full rounded-xl app-input px-3.5 py-2 text-xs uppercase" />
+              <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-slate-200">ট্রানজেকশন আইডি (Transaction ID / TrxID)</label>
+              <input id="trx-id" type="text" placeholder="যেমন: BL84K9X2MP অথবা 9A4K..." required class="w-full rounded-xl app-input px-3.5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider" />
             </div>
-            <button id="submit-pay-btn" type="submit" class="btn-3d w-full py-3 rounded-xl bg-gradient-to-r from-pink-600 to-orange-500 text-white font-extrabold text-xs">
-              Submit Payment
+            <button id="submit-pay-btn" type="submit" class="btn-3d w-full py-3 rounded-xl bg-gradient-to-r from-pink-600 via-rose-500 to-orange-500 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg">
+              ${icon("checkCircle", "w-4 h-4")}
+              <span>পেমেন্ট তথ্য সাবমিট করুন</span>
             </button>
           </form>
         </div>
@@ -1651,43 +1695,56 @@
       const bkBtn = document.getElementById("pay-select-bkash");
       const ngBtn = document.getElementById("pay-select-nagad");
       const numBox = document.getElementById("payment-number-display");
+      const stepMethod = document.getElementById("step-method-name");
+      const stepNumber = document.getElementById("step-number-text");
 
       const updateMethodUI = () => {
         if (selectedMethod === "bKash") {
-          bkBtn.className = "btn-3d p-3 rounded-2xl border border-pink-500 bg-pink-500/20 text-left font-bold text-xs";
-          ngBtn.className = "btn-3d p-3 rounded-2xl border border-white/10 text-left font-bold text-xs opacity-75";
-          numBox.className = "p-4 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex justify-between items-center";
+          bkBtn.className = "btn-3d p-3 rounded-2xl border border-pink-500 bg-pink-500/25 text-left font-bold text-xs flex items-center justify-between";
+          ngBtn.className = "btn-3d p-3 rounded-2xl border border-slate-300 dark:border-white/10 opacity-70 text-left font-bold text-xs flex items-center justify-between";
+          numBox.className = "p-3.5 sm:p-4 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex justify-between items-center";
           numBox.innerHTML = `
             <div>
-              <div class="text-[11px] font-bold text-pink-400">bKash Personal:</div>
-              <div class="text-base font-extrabold">${escapeHTML(PAYMENT_CONFIG.bkashNumber)}</div>
+              <div class="text-[11px] font-bold text-pink-400">bKash Personal (Send Money):</div>
+              <div class="text-base sm:text-lg font-black tracking-wide text-slate-900 dark:text-white select-all mt-0.5">${escapeHTML(PAYMENT_CONFIG.bkashNumber)}</div>
             </div>
-            <button type="button" id="copy-pay-num" class="btn-3d px-3 py-1.5 rounded-xl bg-pink-600 text-white text-xs font-bold">Copy</button>
+            <button type="button" id="copy-pay-num" class="btn-3d px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-black inline-flex items-center gap-1.5 shadow-md">
+              ${icon("copy", "w-3.5 h-3.5")}
+              <span>কপি করুন</span>
+            </button>
           `;
+          if (stepMethod) stepMethod.textContent = "bKash";
+          if (stepNumber) stepNumber.textContent = PAYMENT_CONFIG.bkashNumber;
         } else {
-          ngBtn.className = "btn-3d p-3 rounded-2xl border border-orange-500 bg-orange-500/20 text-left font-bold text-xs";
-          bkBtn.className = "btn-3d p-3 rounded-2xl border border-white/10 text-left font-bold text-xs opacity-75";
-          numBox.className = "p-4 rounded-2xl bg-orange-500/10 border border-orange-500/30 flex justify-between items-center";
+          ngBtn.className = "btn-3d p-3 rounded-2xl border border-orange-500 bg-orange-500/25 text-left font-bold text-xs flex items-center justify-between";
+          bkBtn.className = "btn-3d p-3 rounded-2xl border border-slate-300 dark:border-white/10 opacity-70 text-left font-bold text-xs flex items-center justify-between";
+          numBox.className = "p-3.5 sm:p-4 rounded-2xl bg-orange-500/10 border border-orange-500/30 flex justify-between items-center";
           numBox.innerHTML = `
             <div>
-              <div class="text-[11px] font-bold text-orange-400">Nagad Personal:</div>
-              <div class="text-base font-extrabold">${escapeHTML(PAYMENT_CONFIG.nagadNumber)}</div>
+              <div class="text-[11px] font-bold text-orange-400">Nagad Personal (Send Money):</div>
+              <div class="text-base sm:text-lg font-black tracking-wide text-slate-900 dark:text-white select-all mt-0.5">${escapeHTML(PAYMENT_CONFIG.nagadNumber)}</div>
             </div>
-            <button type="button" id="copy-pay-num" class="btn-3d px-3 py-1.5 rounded-xl bg-orange-600 text-white text-xs font-bold">Copy</button>
+            <button type="button" id="copy-pay-num" class="btn-3d px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-black inline-flex items-center gap-1.5 shadow-md">
+              ${icon("copy", "w-3.5 h-3.5")}
+              <span>কপি করুন</span>
+            </button>
           `;
+          if (stepMethod) stepMethod.textContent = "Nagad";
+          if (stepNumber) stepNumber.textContent = PAYMENT_CONFIG.nagadNumber;
         }
+
         document.getElementById("copy-pay-num")?.addEventListener("click", () => {
           const num = selectedMethod === "bKash" ? PAYMENT_CONFIG.bkashNumber : PAYMENT_CONFIG.nagadNumber;
           copyText(num);
-          showToast(`${selectedMethod} number copied!`, "success");
+          showToast(`${selectedMethod} নাম্বার কপি করা হয়েছে!`, "success");
         });
       };
 
-      bkBtn.addEventListener("click", () => { selectedMethod = "bKash"; updateMethodUI(); });
-      ngBtn.addEventListener("click", () => { selectedMethod = "Nagad"; updateMethodUI(); });
+      bkBtn?.addEventListener("click", () => { selectedMethod = "bKash"; updateMethodUI(); });
+      ngBtn?.addEventListener("click", () => { selectedMethod = "Nagad"; updateMethodUI(); });
       updateMethodUI();
 
-      document.getElementById("payment-form").addEventListener("submit", async (e) => {
+      document.getElementById("payment-form")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const submitBtn = document.getElementById("submit-pay-btn");
         if (submitBtn.disabled) return;
@@ -1711,11 +1768,11 @@
             created_at: Date.now()
           });
           closeModal();
-          showToast("Payment submitted! Admin will verify soon.", "success");
+          showToast("পেমেন্ট তথ্য সাবমিট হয়েছে! এডমিন দ্রুত ভেরিফাই করবেন।", "success");
         } catch (err) {
           showToast(err.message, "error");
           submitBtn.disabled = false;
-          submitBtn.textContent = "Submit Payment";
+          submitBtn.textContent = "পেমেন্ট তথ্য সাবমিট করুন";
         }
       });
     }
@@ -1730,24 +1787,24 @@
       return {
         html: `
           <div class="max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-7 page-enter">
-            <h1 class="text-xl font-extrabold text-center mb-4">${isRegister ? "Create Account" : "Sign In"}</h1>
+            <h1 class="text-xl font-black text-center mb-4">${isRegister ? "Create VIP Account" : "VIP Sign In"}</h1>
             <form id="auth-form" class="space-y-3">
               ${isRegister ? `
                 <div>
-                  <label class="block text-xs font-semibold mb-1">Name</label>
-                  <input id="auth-name" type="text" required placeholder="Your full name" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
+                  <label class="block text-xs font-semibold mb-1">Full Name</label>
+                  <input id="auth-name" type="text" required placeholder="e.g. Shakib Ahmed" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
                 </div>
               ` : ""}
               <div>
-                <label class="block text-xs font-semibold mb-1">Email</label>
+                <label class="block text-xs font-semibold mb-1">Email Address</label>
                 <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
               </div>
               <div>
                 <label class="block text-xs font-semibold mb-1">Password</label>
                 <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
               </div>
-              <button type="submit" class="btn-3d w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs mt-2">
-                ${isRegister ? "Register" : "Sign In"}
+              <button type="submit" class="btn-3d w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs mt-2 shadow-lg">
+                ${isRegister ? "Register VIP Account" : "Sign In to VIP"}
               </button>
             </form>
             <div class="text-center text-xs mt-4">
@@ -1771,15 +1828,16 @@
                   name,
                   email,
                   photo: "",
-                  role: "user",
+                  role: "vip",
+                  vip_status: "VIP ELITE",
                   created_at: Date.now()
                 });
-                showToast("Account created!", "success");
+                showToast("VIP Account created!", "success");
               } else {
                 await signInWithEmailAndPassword(auth, email, pass);
-                showToast("Signed in!", "success");
+                showToast("Welcome back!", "success");
               }
-              navigate("/home");
+              navigate("/profile");
             } catch (err) {
               showToast(err.message, "error");
             }
@@ -1788,17 +1846,20 @@
       };
     }
 
-    // PROFILE VIEW
+    // VIP PROFILE VIEW & PROFILE EDIT SYSTEM
     function renderProfileView() {
       if (!state.currentUser) {
         return {
           html: `
             <div class="max-w-md mx-auto glass-card rounded-3xl p-8 text-center page-enter">
-              <h2 class="text-xl font-extrabold">Guest Mode</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sign in to sync your downloads and wishlist.</p>
-              <div class="mt-4 flex gap-3 justify-center">
-                <button data-nav="/login" class="btn-3d px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Login</button>
-                <button data-nav="/register" class="btn-3d px-5 py-2 rounded-xl glass-panel text-xs font-bold">Register</button>
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/20 text-amber-500 flex items-center justify-center mb-3">
+                ${icon("crown", "w-8 h-8")}
+              </div>
+              <h2 class="text-xl font-black">VIP Member Zone</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sign in to unlock exclusive VIP benefits, downloads, and customized features.</p>
+              <div class="mt-5 flex gap-3 justify-center">
+                <button data-nav="/login" class="btn-3d px-6 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold shadow-lg">Login</button>
+                <button data-nav="/register" class="btn-3d px-6 py-2.5 rounded-xl glass-panel text-xs font-bold shadow-md">Register</button>
               </div>
             </div>
           `
@@ -1806,47 +1867,373 @@
       }
 
       const p = state.userProfile || {};
+      const userPhoto = p.photo || state.currentUser.photoURL || "";
+      const userName = p.name || state.currentUser.displayName || "VIP Member";
+      const userEmail = state.currentUser.email || "";
+      const joinedDate = formatDate(p.created_at || state.currentUser.metadata?.creationTime);
+
+      const userPurchases = Object.values(state.purchases || {}).filter(item => item.userId === state.currentUser.uid && item.payment_status === "verified");
+      const userFavorites = Object.keys(state.favorites[state.currentUser.uid] || {}).length;
+      const userDownloads = Object.values(state.downloads || {}).filter(item => item.userId === state.currentUser.uid).length;
+
       return {
         html: `
-          <div class="space-y-5 page-enter">
-            <div class="glass-card rounded-3xl p-5 flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                ${renderMediaThumb(p.photo || state.currentUser.photoURL, p.name || "User", "w-14 h-14 rounded-full")}
-                <div>
-                  <h2 class="font-extrabold text-base">${escapeHTML(p.name || state.currentUser.displayName || "User")}</h2>
-                  <p class="text-xs text-slate-400">${escapeHTML(p.email || state.currentUser.email)}</p>
+          <div class="space-y-6 page-enter max-w-2xl mx-auto">
+            <!-- VIP LUXURY CARD -->
+            <div class="vip-card rounded-3xl p-6 relative">
+              <div class="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4">
+                <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                  <div class="relative">
+                    ${renderMediaThumb(userPhoto, userName, "w-20 h-20 sm:w-22 sm:h-22 rounded-2xl border-2 border-amber-400/80 shadow-vipGlow")}
+                    <div class="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-gradient-to-r from-amber-400 to-yellow-600 flex items-center justify-center text-slate-950 shadow-md">
+                      ${icon("crown", "w-4 h-4 text-slate-950 fill-current")}
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-center sm:justify-start gap-2">
+                      <h2 class="font-black text-xl text-slate-900 dark:text-white">${escapeHTML(userName)}</h2>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 shadow">
+                        VIP ELITE
+                      </span>
+                    </div>
+                    <p class="text-xs text-amber-500 dark:text-amber-300 font-medium mt-0.5">${escapeHTML(userEmail)}</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center justify-center sm:justify-start gap-1">
+                      ${icon("clock", "w-3 h-3")} Joined: <strong>${joinedDate}</strong>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex sm:flex-col gap-2 shrink-0">
+                  <button id="open-edit-profile-btn" class="btn-3d px-3.5 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow-md">
+                    ${icon("edit", "w-3.5 h-3.5")}
+                    <span>Edit Profile</span>
+                  </button>
+                  <button id="profile-logout-btn" class="btn-3d px-3.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-500 font-bold text-xs inline-flex items-center gap-1.5 shadow-sm">
+                    ${icon("logout", "w-3.5 h-3.5")}
+                    <span>Logout</span>
+                  </button>
                 </div>
               </div>
-              <button id="logout-btn" class="btn-3d px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold">Logout</button>
+
+              <!-- VIP Counters -->
+              <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-amber-500/20 text-center">
+                <div class="glass-card rounded-2xl py-2 px-1">
+                  <span class="text-[10px] font-black text-slate-400 uppercase">Downloads</span>
+                  <div class="text-base font-black text-emerald-400 mt-0.5">${userDownloads}</div>
+                </div>
+                <div class="glass-card rounded-2xl py-2 px-1">
+                  <span class="text-[10px] font-black text-slate-400 uppercase">Wishlist</span>
+                  <div class="text-base font-black text-rose-400 mt-0.5">${userFavorites}</div>
+                </div>
+                <div class="glass-card rounded-2xl py-2 px-1">
+                  <span class="text-[10px] font-black text-slate-400 uppercase">Unlocked</span>
+                  <div class="text-base font-black text-amber-400 mt-0.5">${userPurchases.length}</div>
+                </div>
+              </div>
             </div>
 
+            <!-- SECURITY & CREDENTIAL SETTINGS -->
+            <div class="glass-card rounded-3xl p-5 space-y-4">
+              <h3 class="font-extrabold text-sm flex items-center gap-2 text-slate-900 dark:text-white">
+                <span class="text-blue-500">${icon("shieldCheck", "w-4 h-4")}</span>
+                <span>Security & Account Credentials</span>
+              </h3>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button id="open-change-email-btn" class="btn-3d p-3.5 rounded-2xl glass-panel text-left flex items-center justify-between group hover:border-blue-500/50">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center">
+                      ${icon("mail", "w-4 h-4")}
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-slate-900 dark:text-slate-100">Change Gmail / Email</div>
+                      <div class="text-[10px] text-slate-500">Update account email address</div>
+                    </div>
+                  </div>
+                  <span class="text-slate-400 group-hover:text-blue-500 text-sm">→</span>
+                </button>
+
+                <button id="open-change-pass-btn" class="btn-3d p-3.5 rounded-2xl glass-panel text-left flex items-center justify-between group hover:border-purple-500/50">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center">
+                      ${icon("key", "w-4 h-4")}
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-slate-900 dark:text-slate-100">Change Password</div>
+                      <div class="text-[10px] text-slate-500">Update your security key</div>
+                    </div>
+                  </div>
+                  <span class="text-slate-400 group-hover:text-purple-500 text-sm">→</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- USER SHORTCUTS -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <button data-nav="/my_apps" class="btn-3d glass-card rounded-2xl p-4 text-left">
-                <div class="font-bold text-xs">My Apps</div>
+              <button data-nav="/my_apps" class="btn-3d glass-card rounded-2xl p-4 text-left flex flex-col justify-between h-24">
+                <span class="w-8 h-8 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center">${icon("apps", "w-4 h-4")}</span>
+                <span class="font-extrabold text-xs">My Apps</span>
               </button>
-              <button data-nav="/downloads" class="btn-3d glass-card rounded-2xl p-4 text-left">
-                <div class="font-bold text-xs">Downloads</div>
+              <button data-nav="/downloads" class="btn-3d glass-card rounded-2xl p-4 text-left flex flex-col justify-between h-24">
+                <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">${icon("download", "w-4 h-4")}</span>
+                <span class="font-extrabold text-xs">Downloads</span>
               </button>
-              <button data-nav="/updates" class="btn-3d glass-card rounded-2xl p-4 text-left">
-                <div class="font-bold text-xs">Updates</div>
+              <button data-nav="/favorites" class="btn-3d glass-card rounded-2xl p-4 text-left flex flex-col justify-between h-24">
+                <span class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center">${icon("heart", "w-4 h-4")}</span>
+                <span class="font-extrabold text-xs">Wishlist</span>
               </button>
-              <button data-nav="/favorites" class="btn-3d glass-card rounded-2xl p-4 text-left">
-                <div class="font-bold text-xs">Wishlist</div>
+              <button data-nav="/updates" class="btn-3d glass-card rounded-2xl p-4 text-left flex flex-col justify-between h-24">
+                <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center">${icon("refresh", "w-4 h-4")}</span>
+                <span class="font-extrabold text-xs">Updates</span>
               </button>
             </div>
           </div>
         `,
         afterRender: () => {
-          document.getElementById("logout-btn")?.addEventListener("click", async () => {
+          document.getElementById("profile-logout-btn")?.addEventListener("click", async () => {
             await signOut(auth);
-            showToast("Signed out.", "info");
+            showToast("Signed out successfully.", "info");
             navigate("/home");
+          });
+
+          document.getElementById("open-edit-profile-btn")?.addEventListener("click", () => {
+            openProfileEditModal();
+          });
+
+          document.getElementById("open-change-email-btn")?.addEventListener("click", () => {
+            openChangeEmailModal();
+          });
+
+          document.getElementById("open-change-pass-btn")?.addEventListener("click", () => {
+            openChangePasswordModal();
           });
         }
       };
     }
 
-    // DISPATCHER
+    // MODAL: EDIT PROFILE
+    function openProfileEditModal() {
+      const p = state.userProfile || {};
+      const currentName = p.name || state.currentUser?.displayName || "";
+      const currentPhoto = p.photo || state.currentUser?.photoURL || "";
+      const currentPhone = p.phone || "";
+      const currentTelegram = p.telegram || "";
+      const currentBio = p.bio || "";
+
+      openModal("Edit VIP Profile", `
+        <form id="edit-profile-form" class="space-y-4 text-xs">
+          <div>
+            <label class="block font-bold mb-1">Display Name</label>
+            <input id="edit-profile-name" type="text" value="${escapeHTML(currentName)}" required class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">Avatar Image URL</label>
+            <div class="flex gap-2">
+              <input id="edit-profile-photo" type="url" value="${escapeHTML(currentPhoto)}" placeholder="https://..." class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
+              <label class="btn-3d px-3 py-2 rounded-xl bg-blue-600 text-white font-bold cursor-pointer shrink-0">
+                <span>Upload</span>
+                <input id="edit-profile-file" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <p id="upload-status" class="text-[10px] text-slate-400 mt-1">Direct link or upload to ImgBB.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-bold mb-1">Phone / WhatsApp</label>
+              <input id="edit-profile-phone" type="tel" value="${escapeHTML(currentPhone)}" placeholder="01XXXXXXXXX" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Telegram Handle</label>
+              <input id="edit-profile-telegram" type="text" value="${escapeHTML(currentTelegram)}" placeholder="@username" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">Bio / About</label>
+            <textarea id="edit-profile-bio" rows="2" placeholder="Tell something about you..." class="w-full rounded-xl app-input px-3.5 py-2 text-xs">${escapeHTML(currentBio)}</textarea>
+          </div>
+
+          <button id="save-profile-btn" type="submit" class="btn-3d w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-md">
+            Save Profile Changes
+          </button>
+        </form>
+      `);
+
+      const fileInput = document.getElementById("edit-profile-file");
+      const uploadStatus = document.getElementById("upload-status");
+      fileInput?.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        uploadStatus.textContent = "Uploading image to ImgBB...";
+        try {
+          const url = await uploadToImgBB(file);
+          document.getElementById("edit-profile-photo").value = url;
+          uploadStatus.textContent = "Image uploaded successfully!";
+          uploadStatus.classList.add("text-emerald-400");
+        } catch (err) {
+          uploadStatus.textContent = "Upload failed: " + err.message;
+          uploadStatus.classList.add("text-rose-400");
+        }
+      });
+
+      document.getElementById("edit-profile-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const saveBtn = document.getElementById("save-profile-btn");
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+
+        const newName = document.getElementById("edit-profile-name").value.trim();
+        const newPhoto = document.getElementById("edit-profile-photo").value.trim();
+        const newPhone = document.getElementById("edit-profile-phone").value.trim();
+        const newTelegram = document.getElementById("edit-profile-telegram").value.trim();
+        const newBio = document.getElementById("edit-profile-bio").value.trim();
+
+        try {
+          await updateProfile(state.currentUser, {
+            displayName: newName,
+            photoURL: newPhoto
+          });
+
+          await update(ref(db, `users/${state.currentUser.uid}`), {
+            name: newName,
+            photo: newPhoto,
+            phone: newPhone,
+            telegram: newTelegram,
+            bio: newBio,
+            updated_at: Date.now()
+          });
+
+          state.userProfile = {
+            ...(state.userProfile || {}),
+            name: newName,
+            photo: newPhoto,
+            phone: newPhone,
+            telegram: newTelegram,
+            bio: newBio
+          };
+
+          closeModal();
+          showToast("Profile updated successfully!", "success");
+          scheduleRender(true);
+        } catch (err) {
+          showToast(err.message, "error");
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Save Profile Changes";
+        }
+      });
+    }
+
+    // MODAL: CHANGE EMAIL
+    function openChangeEmailModal() {
+      openModal("Change Account Email", `
+        <form id="change-email-form" class="space-y-3.5 text-xs">
+          <div>
+            <label class="block font-bold mb-1">Current Email</label>
+            <input type="text" disabled value="${escapeHTML(state.currentUser?.email || "")}" class="w-full rounded-xl app-input px-3.5 py-2 text-xs opacity-60 cursor-not-allowed" />
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">New Email Address</label>
+            <input id="new-email-input" type="email" required placeholder="newemail@gmail.com" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">Current Password (For Verification)</label>
+            <input id="email-verify-password" type="password" required placeholder="••••••••" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
+          </div>
+
+          <button id="submit-email-change" type="submit" class="btn-3d w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md">
+            Update Email
+          </button>
+        </form>
+      `);
+
+      document.getElementById("change-email-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("submit-email-change");
+        btn.disabled = true;
+        btn.textContent = "Verifying & Updating...";
+
+        const newEmail = document.getElementById("new-email-input").value.trim();
+        const currentPass = document.getElementById("email-verify-password").value;
+
+        try {
+          const credential = EmailAuthProvider.credential(state.currentUser.email, currentPass);
+          await reauthenticateWithCredential(state.currentUser, credential);
+          await updateEmail(state.currentUser, newEmail);
+          await update(ref(db, `users/${state.currentUser.uid}`), {
+            email: newEmail,
+            email_updated_at: Date.now()
+          });
+
+          closeModal();
+          showToast("Email updated successfully!", "success");
+          scheduleRender(true);
+        } catch (err) {
+          showToast(err.message, "error");
+          btn.disabled = false;
+          btn.textContent = "Update Email";
+        }
+      });
+    }
+
+    // MODAL: CHANGE PASSWORD
+    function openChangePasswordModal() {
+      openModal("Change Account Password", `
+        <form id="change-pass-form" class="space-y-3.5 text-xs">
+          <div>
+            <label class="block font-bold mb-1">Current Password</label>
+            <input id="curr-pass-input" type="password" required placeholder="••••••••" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">New Password</label>
+            <input id="new-pass-input" type="password" minlength="6" required placeholder="Min 6 characters" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">Confirm New Password</label>
+            <input id="confirm-pass-input" type="password" minlength="6" required placeholder="Repeat new password" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
+          </div>
+
+          <button id="submit-pass-change" type="submit" class="btn-3d w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md">
+            Update Password
+          </button>
+        </form>
+      `);
+
+      document.getElementById("change-pass-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const currPass = document.getElementById("curr-pass-input").value;
+        const newPass = document.getElementById("new-pass-input").value;
+        const confirmPass = document.getElementById("confirm-pass-input").value;
+
+        if (newPass !== confirmPass) {
+          return showToast("New passwords do not match!", "warning");
+        }
+
+        const btn = document.getElementById("submit-pass-change");
+        btn.disabled = true;
+        btn.textContent = "Updating Password...";
+
+        try {
+          const credential = EmailAuthProvider.credential(state.currentUser.email, currPass);
+          await reauthenticateWithCredential(state.currentUser, credential);
+          await updatePassword(state.currentUser, newPass);
+
+          closeModal();
+          showToast("Password updated successfully!", "success");
+        } catch (err) {
+          showToast(err.message, "error");
+          btn.disabled = false;
+          btn.textContent = "Update Password";
+        }
+      });
+    }
+
+    // ROUTE DISPATCHER
     function renderRoute() {
       const { path, params } = getCurrentRoute();
       updateHeaderAndNavUI(path);
@@ -1899,7 +2286,7 @@
     const clearBtn = document.getElementById("clear-search-btn");
     const suggestionsBox = document.getElementById("search-suggestions");
 
-    searchInput.addEventListener("input", () => {
+    searchInput?.addEventListener("input", () => {
       const q = searchInput.value.trim().toLowerCase();
       clearBtn.classList.toggle("hidden", !q);
       if (!q) {
@@ -1919,7 +2306,7 @@
       suggestionsBox.classList.remove("hidden");
     });
 
-    searchInput.addEventListener("keydown", (e) => {
+    searchInput?.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
         suggestionsBox.classList.add("hidden");
@@ -1927,30 +2314,54 @@
       }
     });
 
-    clearBtn.addEventListener("click", () => {
+    clearBtn?.addEventListener("click", () => {
       searchInput.value = "";
       clearBtn.classList.add("hidden");
       suggestionsBox.classList.add("hidden");
     });
 
-    // DRAWER
+    // DRAWER USER UI
     function updateDrawerUserUI() {
       const box = document.getElementById("drawer-user-box");
       const links = document.getElementById("drawer-account-links");
       if (state.currentUser) {
-        box.innerHTML = `<div class="text-xs font-bold">${escapeHTML(state.currentUser.email)}</div>`;
+        const name = state.userProfile?.name || state.currentUser.displayName || "VIP Member";
+        box.innerHTML = `
+          <div class="flex items-center gap-3">
+            ${renderMediaThumb(state.userProfile?.photo || state.currentUser.photoURL, name, "w-11 h-11 rounded-full border border-amber-400/50")}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHTML(name)}</span>
+                <span class="text-[9px] font-black px-1.5 py-0.2 rounded bg-amber-500 text-slate-950">VIP</span>
+              </div>
+              <div class="text-[10px] text-slate-400 truncate">${escapeHTML(state.currentUser.email)}</div>
+            </div>
+          </div>
+        `;
         links.innerHTML = `
-          <button data-nav="/profile" class="w-full text-left p-2 rounded-xl hover:bg-blue-500/10 text-xs font-bold">Profile</button>
+          <button data-nav="/profile" class="btn-3d w-full text-left p-2.5 rounded-xl glass-card text-xs font-bold flex items-center gap-2">
+            ${icon("user", "w-4 h-4 text-amber-400")}
+            <span>VIP Profile &amp; Settings</span>
+          </button>
         `;
       } else {
-        box.innerHTML = `<div class="text-xs text-slate-400">Guest User</div>`;
+        box.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-slate-400 font-semibold">Guest User</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-500/20 text-slate-300">Basic</span>
+          </div>
+        `;
         links.innerHTML = `
-          <button data-nav="/login" class="w-full text-left p-2 rounded-xl hover:bg-blue-500/10 text-xs font-bold">Login</button>
+          <button data-nav="/login" class="btn-3d w-full text-left p-2.5 rounded-xl glass-card text-xs font-bold text-blue-400 flex items-center gap-2">
+            ${icon("login", "w-4 h-4")}
+            <span>Login to VIP Account</span>
+          </button>
         `;
       }
     }
 
     function openMenuDrawer() {
+      renderDrawerCategories();
       document.getElementById("menu-drawer-overlay").classList.remove("hidden");
       requestAnimationFrame(() => document.getElementById("menu-drawer").classList.remove("translate-x-full"));
     }
@@ -1958,8 +2369,8 @@
       document.getElementById("menu-drawer").classList.add("translate-x-full");
       setTimeout(() => document.getElementById("menu-drawer-overlay").classList.add("hidden"), 200);
     }
-    document.getElementById("menu-btn").addEventListener("click", openMenuDrawer);
-    document.getElementById("close-menu-btn").addEventListener("click", closeMenuDrawer);
+    document.getElementById("menu-btn")?.addEventListener("click", openMenuDrawer);
+    document.getElementById("close-menu-btn")?.addEventListener("click", closeMenuDrawer);
 
     // NOTIFICATIONS
     function updateNotifUI() {
@@ -1975,8 +2386,8 @@
             </div>
           `).join("");
     }
-    document.getElementById("notif-btn").addEventListener("click", () => document.getElementById("notif-modal").classList.remove("hidden"));
-    document.getElementById("close-notif-btn").addEventListener("click", () => document.getElementById("notif-modal").classList.add("hidden"));
+    document.getElementById("notif-btn")?.addEventListener("click", () => document.getElementById("notif-modal").classList.remove("hidden"));
+    document.getElementById("close-notif-btn")?.addEventListener("click", () => document.getElementById("notif-modal").classList.add("hidden"));
 
     // MODAL & LIGHTBOX
     function openModal(title, bodyHTML) {
@@ -1987,11 +2398,12 @@
     function closeModal() {
       document.getElementById("app-modal").classList.add("hidden");
     }
-    document.getElementById("close-app-modal").addEventListener("click", closeModal);
-    document.getElementById("close-lightbox").addEventListener("click", () => document.getElementById("lightbox-modal").classList.add("hidden"));
+    document.getElementById("close-app-modal")?.addEventListener("click", closeModal);
+    document.getElementById("close-lightbox")?.addEventListener("click", () => document.getElementById("lightbox-modal").classList.add("hidden"));
 
     // INIT
     attachRealtimeListeners();
+    renderDrawerCategories();
   </script>
 </body>
 </html>
