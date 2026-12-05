@@ -50,33 +50,33 @@
       overflow-x: hidden;
     }
 
-    /* Liquid Glass & Glassmorphism */
+    /* Glassmorphism & Liquid Panels */
     .glass-panel {
-      background: rgba(15, 22, 40, 0.84);
+      background: rgba(15, 22, 40, 0.88);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     html:not(.dark) .glass-panel {
-      background: rgba(255, 255, 255, 0.90);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(15, 23, 42, 0.08);
       box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
     }
 
     .glass-card {
-      background: linear-gradient(145deg, rgba(22, 31, 56, 0.82), rgba(12, 18, 34, 0.90));
+      background: linear-gradient(145deg, rgba(22, 31, 56, 0.85), rgba(12, 18, 34, 0.92));
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .glass-card:hover {
       transform: translateY(-2px);
       border-color: rgba(59, 130, 246, 0.45);
-      box-shadow: 0 12px 30px -8px rgba(59, 130, 246, 0.24), 0 0 0 1px rgba(139, 92, 246, 0.15);
+      box-shadow: 0 12px 30px -8px rgba(59, 130, 246, 0.24);
     }
     html:not(.dark) .glass-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.92));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(241, 245, 249, 0.94));
       border: 1px solid rgba(15, 23, 42, 0.08);
       box-shadow: 0 6px 24px -6px rgba(15, 23, 42, 0.07);
     }
@@ -85,8 +85,7 @@
       box-shadow: 0 12px 28px -8px rgba(59, 130, 246, 0.16);
     }
 
-    /* Tactile 3D Button System */
-    button:not(.no-3d):not(.banner-dot):not(.star-btn),
+    /* 3D Button System (Scoped to prevent breaking header & nav pills) */
     .btn-3d {
       position: relative;
       border-bottom-width: 3px;
@@ -95,14 +94,8 @@
         0 4px 0 rgba(2, 6, 23, 0.42),
         0 8px 16px -4px rgba(2, 6, 23, 0.45),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
-      transition:
-        translate 0.12s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.15s ease,
-        background-color 0.15s ease,
-        border-color 0.15s ease;
+      transition: all 0.12s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    html:not(.dark) button:not(.no-3d):not(.banner-dot):not(.star-btn),
     html:not(.dark) .btn-3d {
       border-bottom-color: rgba(15, 23, 42, 0.24);
       box-shadow:
@@ -110,28 +103,18 @@
         0 6px 14px -4px rgba(15, 23, 42, 0.14),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.72);
     }
-    button:not(.no-3d):not(.banner-dot):not(.star-btn):hover,
     .btn-3d:hover {
       filter: brightness(1.06);
     }
-    button:not(.no-3d):not(.banner-dot):not(.star-btn):active,
     .btn-3d:active {
-      translate: 0 2px;
+      transform: translateY(2px);
       border-bottom-width: 1px;
       box-shadow:
         0 1px 0 rgba(2, 6, 23, 0.5),
-        0 2px 6px -2px rgba(2, 6, 23, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-    html:not(.dark) button:not(.no-3d):not(.banner-dot):not(.star-btn):active,
-    html:not(.dark) .btn-3d:active {
-      box-shadow:
-        0 1px 0 rgba(15, 23, 42, 0.22),
-        0 2px 5px -2px rgba(15, 23, 42, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        0 2px 6px -2px rgba(2, 6, 23, 0.35);
     }
 
-    /* Form Inputs consistent across Dark & Light mode */
+    /* Inputs */
     .app-input {
       background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -149,7 +132,7 @@
       color: #64748b;
     }
 
-    /* Ambient Mesh Gradient Background */
+    /* Background Gradients */
     .ambient-bg {
       background:
         radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.16), transparent 36%),
@@ -157,7 +140,6 @@
         radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.10), transparent 42%);
     }
 
-    /* Horizontal Scrollers */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -166,7 +148,6 @@
       scrollbar-width: none;
     }
 
-    /* Skeleton Shimmer */
     @keyframes shimmer {
       0% { background-position: -200% 0; }
       100% { background-position: 200% 0; }
@@ -181,7 +162,6 @@
       background-size: 200% 100%;
     }
 
-    /* Page Enter Animation */
     @keyframes pageFade {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -190,27 +170,26 @@
       animation: pageFade 0.22s ease-out forwards;
     }
 
-    /* Safe Area Bottom Padding for Floating Pill Nav */
     .pb-safe {
-      padding-bottom: calc(6.2rem + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 min-h-screen ambient-bg transition-colors duration-300">
 
   <!-- STICKY HEADER -->
-  <header class="sticky top-0 z-40 glass-panel border-b border-slate-200/70 dark:border-white/10">
+  <header class="sticky top-0 z-50 glass-panel border-b border-slate-200/70 dark:border-white/10">
     <div class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-3 pb-3">
       <div class="flex items-center justify-between gap-2.5">
         <!-- Left: Global Back Button (Hidden on Home) + Brand Logo -->
         <div class="flex items-center gap-2 min-w-0">
           <button id="global-back-btn" aria-label="Go Back" style="display: none;"
-            class="hidden h-9 px-3 rounded-xl glass-card items-center justify-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-100 hover:text-blue-500 shrink-0">
+            class="h-9 px-3 rounded-xl glass-card inline-flex items-center justify-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-100 hover:text-blue-500 shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
             <span>Back</span>
           </button>
 
-          <button data-nav="/home" class="no-3d flex items-center gap-2.5 text-left group focus:outline-none min-w-0">
+          <button data-nav="/home" class="flex items-center gap-2.5 text-left group focus:outline-none min-w-0">
             <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 p-[1.5px] shadow-glow group-hover:scale-105 transition-transform shrink-0">
               <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center">
                 <svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -232,7 +211,6 @@
 
         <!-- Right Controls -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <!-- Theme Toggle -->
           <button id="theme-toggle-btn" aria-label="Toggle Dark Mode"
             class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-blue-500 transition">
             <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -243,7 +221,6 @@
             </svg>
           </button>
 
-          <!-- Notifications -->
           <button id="notif-btn" aria-label="Notifications"
             class="relative w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-blue-500 transition">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -252,7 +229,6 @@
             <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-[10px] font-bold text-white items-center justify-center shadow">0</span>
           </button>
 
-          <!-- 3 Dot Menu -->
           <button id="menu-btn" aria-label="Menu"
             class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-purple-400 transition">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -262,7 +238,7 @@
         </div>
       </div>
 
-      <!-- Search Bar (Only visible on Home Page, no Mic button) -->
+      <!-- Live Search Bar -->
       <div id="header-search-wrap" class="relative mt-2.5">
         <div class="flex items-center gap-2 rounded-2xl bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-white/10 px-3.5 py-2 focus-within:border-blue-500/60 focus-within:ring-2 focus-within:ring-blue-500/20 transition">
           <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -271,22 +247,22 @@
           <input id="global-search-input" type="search" autocomplete="off"
             placeholder="Search apps, scripts, code, prompts..."
             class="w-full bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none" />
-          <button id="clear-search-btn" title="Clear search" class="no-3d hidden p-1 rounded-lg text-slate-400 hover:text-slate-200 transition">
+          <button id="clear-search-btn" title="Clear search" class="hidden p-1 rounded-lg text-slate-400 hover:text-slate-200 transition">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
-        <!-- Live Search Suggestions Dropdown -->
+        <!-- Search Suggestions -->
         <div id="search-suggestions" class="hidden absolute left-0 right-0 mt-2 rounded-2xl glass-panel shadow-2xl border border-slate-200/70 dark:border-white/10 max-h-80 overflow-y-auto z-50 divide-y divide-slate-200/50 dark:divide-white/5"></div>
       </div>
     </div>
   </header>
 
-  <!-- Firebase Config Warning Banner -->
+  <!-- Firebase Warning Banner -->
   <div id="config-warning" class="hidden max-w-6xl mx-auto px-4 pt-3">
     <div class="rounded-2xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 text-xs sm:text-sm text-amber-600 dark:text-amber-300 flex items-start gap-3">
       <svg class="w-5 h-5 shrink-0 text-amber-500 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
       <div>
-        <strong class="font-semibold">Firebase Configuration Required:</strong> Replace <code class="px-1.5 py-0.5 rounded bg-black/20">firebaseConfig</code> and <code class="px-1.5 py-0.5 rounded bg-black/20">IMGBB_API_KEY</code> in <code class="px-1.5 py-0.5 rounded bg-black/20">index.html</code> to connect live authentication, database content, and image uploads.
+        <strong class="font-semibold">Firebase Configuration Warning:</strong> Please check your database connection or rules.
       </div>
     </div>
   </div>
@@ -300,11 +276,6 @@
         <div class="h-36 rounded-2xl skeleton"></div>
         <div class="h-36 rounded-2xl skeleton hidden sm:block"></div>
         <div class="h-36 rounded-2xl skeleton hidden sm:block"></div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="h-24 rounded-2xl skeleton"></div>
-        <div class="h-24 rounded-2xl skeleton"></div>
-        <div class="h-24 rounded-2xl skeleton"></div>
       </div>
     </div>
   </main>
@@ -358,7 +329,7 @@
   </div>
 
   <!-- NOTIFICATION CENTER MODAL -->
-  <div id="notif-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-start justify-center sm:justify-end p-3 sm:p-5">
+  <div id="notif-modal" class="hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-start justify-center sm:justify-end p-3 sm:p-5">
     <div class="w-full max-w-md rounded-3xl glass-panel border border-slate-200/30 dark:border-white/15 shadow-2xl overflow-hidden mt-12">
       <div class="px-5 py-4 border-b border-slate-200/30 dark:border-white/10 flex items-center justify-between">
         <div>
@@ -377,7 +348,7 @@
   </div>
 
   <!-- GENERAL MODAL -->
-  <div id="app-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="app-modal" class="hidden fixed inset-0 z-[70] bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
     <div id="app-modal-box" class="w-full max-w-lg rounded-3xl glass-panel border border-slate-200/30 dark:border-white/15 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
       <div class="px-5 py-4 border-b border-slate-200/30 dark:border-white/10 flex items-center justify-between shrink-0">
         <h3 id="app-modal-title" class="font-bold text-base"></h3>
@@ -390,7 +361,7 @@
   </div>
 
   <!-- FULLSCREEN SCREENSHOT LIGHTBOX -->
-  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4">
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[80] bg-black/95 flex items-center justify-center p-4">
     <button id="close-lightbox" aria-label="Close preview" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
     </button>
@@ -398,9 +369,9 @@
   </div>
 
   <!-- TOAST CONTAINER -->
-  <div id="toast-container" class="fixed top-20 right-4 z-[60] space-y-2 max-w-xs w-full pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-20 right-4 z-[90] space-y-2 max-w-xs w-full pointer-events-none"></div>
 
-  <!-- INLINE FIREBASE & APPLICATION SCRIPT -->
+  <!-- APPLICATION SCRIPT (ES MODULE) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -436,9 +407,6 @@
 
     const IMGBB_API_KEY = "7947934ed3a8a592114596faf4c2725a";
 
-    // =========================================================================
-    // BANGLADESH PAYMENT CONFIG (bKash & Nagad Only - BDT ৳)
-    // =========================================================================
     const PAYMENT_CONFIG = {
       bkashNumber: "01300831049",
       bkashType: "Personal (Send Money)",
@@ -446,9 +414,6 @@
       nagadType: "Personal (Send Money)"
     };
 
-    // =========================================================================
-    // CRISP VECTOR ICON LIBRARY
-    // =========================================================================
     const SVG_PATHS = {
       home: `<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>`,
       apps: `<rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>`,
@@ -467,26 +432,21 @@
       star: `<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" stroke="none"/>`,
       download: `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>`,
       flame: `<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>`,
-      eye: `<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>`,
       heart: `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>`,
       heartFilled: `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor"/>`,
       shieldCheck: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>`,
       shieldAlert: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/>`,
-      lock: `<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
       clock: `<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>`,
       refresh: `<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>`,
       box: `<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>`,
       user: `<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
-      users: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
       login: `<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/>`,
       logout: `<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>`,
       userPlus: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>`,
       info: `<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>`,
-      fileText: `<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/>`,
-      mail: `<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>`,
+      fileText: `<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>`,
       share: `<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>`,
       copy: `<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`,
-      play: `<polygon points="6 3 20 12 6 21 6 3"/>`,
       playFilled: `<polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/>`,
       send: `<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>`,
       image: `<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>`,
@@ -495,9 +455,7 @@
       xCircle: `<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>`,
       alertTriangle: `<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/>`,
       search: `<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`,
-      terminal: `<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>`,
-      folder: `<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>`,
-      wallet: `<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>`
+      folder: `<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>`
     };
 
     function icon(name, cls = "w-4 h-4") {
@@ -527,26 +485,12 @@
       prompt: { path: "ai_prompts", label: "AI Prompts", route: "/ai_prompt" }
     };
 
-    const KNOWN_NON_HOME_ROUTES = new Set([
-      "/apps",
-      "/code",
-      "/scripts",
-      "/pixellab",
-      "/ai_prompt",
-      "/app",
-      "/search",
-      "/login",
-      "/register",
-      "/profile",
-      "/my_apps",
-      "/downloads",
-      "/updates",
-      "/favorites"
+    const KNOWN_ROUTES = new Set([
+      "/home", "/apps", "/code", "/scripts", "/pixellab", "/ai_prompt",
+      "/app", "/search", "/login", "/register", "/profile", "/my_apps",
+      "/downloads", "/updates", "/favorites"
     ]);
 
-    // =========================================================================
-    // APPLICATION STATE & ROUTE HISTORY STACK
-    // =========================================================================
     const state = {
       firebaseReady: false,
       authReady: false,
@@ -574,25 +518,16 @@
     };
 
     let app, auth, db;
-    const isPlaceholderConfig = !firebaseConfig.apiKey || firebaseConfig.apiKey === "YOUR_API_KEY";
-
-    if (isPlaceholderConfig) {
+    try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getDatabase(app);
+      state.firebaseReady = true;
+    } catch (err) {
+      console.error("Firebase init:", err);
       document.getElementById("config-warning").classList.remove("hidden");
-    } else {
-      try {
-        app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getDatabase(app);
-        state.firebaseReady = true;
-      } catch (err) {
-        console.error("Firebase init failed:", err);
-        document.getElementById("config-warning").classList.remove("hidden");
-      }
     }
 
-    // =========================================================================
-    // SECURITY & UTILITY HELPERS
-    // =========================================================================
     function escapeHTML(str) {
       if (str === null || str === undefined) return "";
       return String(str)
@@ -606,7 +541,6 @@
     function safeUrl(url) {
       if (!url || typeof url !== "string") return "";
       const trimmed = url.trim();
-      if (!trimmed) return "";
       if (/^(javascript|data|vbscript):/i.test(trimmed)) return "";
       if (/^https?:\/\//i.test(trimmed)) return trimmed;
       if (/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(\/.*)?$/.test(trimmed)) {
@@ -617,48 +551,28 @@
 
     function isApprovedItem(item) {
       if (!item) return false;
-      return String(item.status || "").trim().toLowerCase() === "approved";
+      const st = String(item.status || "").trim().toLowerCase();
+      return st === "approved" || st === "active";
     }
 
     function isPaidItem(item) {
       if (!item) return false;
       const acc = String(item.access_type || item.accessType || "").trim().toLowerCase();
-      return acc === "paid" || acc === "premium";
+      return acc === "paid" || acc === "premium" || (Number(item.price) > 0);
     }
 
     function getItemDownloadUrl(item) {
       if (!item) return "";
       const candidates = [
-        item.download_link,
-        item.downloadLink,
-        item.download_url,
-        item.downloadUrl,
-        item.apk_link,
-        item.apkLink,
-        item.apk_url,
-        item.apkUrl,
-        item.file_link,
-        item.fileLink,
-        item.file_url,
-        item.fileUrl,
-        item.plp_link,
-        item.script_link,
-        item.code_link,
-        item.link
+        item.download_link, item.downloadLink, item.download_url, item.downloadUrl,
+        item.apk_link, item.apkLink, item.apk_url, item.apkUrl,
+        item.file_link, item.fileLink, item.file_url, item.fileUrl,
+        item.plp_link, item.script_link, item.code_link, item.link
       ];
       for (const c of candidates) {
         const valid = safeUrl(c);
         if (valid) return valid;
       }
-      return "";
-    }
-
-    function safeBannerLink(link) {
-      if (!link || typeof link !== "string") return "";
-      const trimmed = link.trim();
-      const ext = safeUrl(trimmed);
-      if (ext) return { type: "external", href: ext };
-      if (/^\/[a-zA-Z0-9_\-/?=&.%]*$/.test(trimmed)) return { type: "internal", href: trimmed };
       return "";
     }
 
@@ -731,9 +645,7 @@
       }, 3200);
     }
 
-    // =========================================================================
-    // THEME (DARK / LIGHT MODE)
-    // =========================================================================
+    // THEME HANDLING
     function initTheme() {
       const saved = localStorage.getItem("som_theme") || "dark";
       document.documentElement.classList.toggle("dark", saved === "dark");
@@ -746,14 +658,8 @@
       showToast(isDark ? "Dark mode enabled" : "Light mode enabled", "info");
     });
 
-    // =========================================================================
-    // IMGBB IMAGE UPLOAD HELPER (For User Profile Photo)
-    // =========================================================================
     async function uploadToImgBB(file) {
       if (!file) throw new Error("No file selected.");
-      if (!IMGBB_API_KEY) {
-        throw new Error("Please set your IMGBB_API_KEY in index.html before uploading images.");
-      }
       const formData = new FormData();
       formData.append("image", file);
       const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(IMGBB_API_KEY)}`, {
@@ -762,14 +668,11 @@
       });
       const data = await res.json();
       if (!data.success || !data.data?.url) {
-        throw new Error(data.error?.message || "imgbb upload failed");
+        throw new Error(data.error?.message || "Image upload failed");
       }
       return data.data.url;
     }
 
-    // =========================================================================
-    // DATA ACCESS & NORMALIZATION HELPERS
-    // =========================================================================
     function getCollectionItems(typeKey, approvedOnly = true) {
       const col = CONTENT_COLLECTIONS[typeKey];
       if (!col) return [];
@@ -780,7 +683,7 @@
           id,
           contentType: typeKey,
           collectionPath: col.path,
-          image: item.icon || item.thumbnail || item.image || "",
+          image: item.icon || item.thumbnail || item.image || item.banner || "",
           ratingData: getRatingSummary(id)
         }))
         .filter((item) => !approvedOnly || isApprovedItem(item))
@@ -812,7 +715,7 @@
             id,
             contentType: typeKey,
             collectionPath: path,
-            image: item.icon || item.thumbnail || item.image || "",
+            image: item.icon || item.thumbnail || item.image || item.banner || "",
             ratingData: getRatingSummary(id)
           };
         }
@@ -824,14 +727,10 @@
       const user = publisherId ? state.users?.[publisherId] : null;
       return {
         id: publisherId || "",
-        name: user?.name || fallbackName,
-        username: user?.username || "",
+        name: user?.name || fallbackName || "Developer",
         photo: user?.photo || "",
-        bio: user?.bio || "",
         telegram: user?.telegram || "",
-        whatsapp: user?.whatsapp || "",
-        email: user?.email || "",
-        created_at: user?.created_at || null
+        whatsapp: user?.whatsapp || ""
       };
     }
 
@@ -852,8 +751,7 @@
         .map(([id, p]) => ({ id, ...p }))
         .filter((p) => p.userId === state.currentUser.uid && p.contentId === contentId);
       const verified = entries.find((p) => p.payment_status === "verified" || p.payment_status === "completed");
-      if (verified) return verified;
-      return entries[0] || null;
+      return verified || entries[0] || null;
     }
 
     function hasVerifiedAccess(item) {
@@ -868,9 +766,7 @@
       return Boolean(state.favorites?.[state.currentUser.uid]?.[contentId]);
     }
 
-    // =========================================================================
-    // CENTRALIZED VERIFIED DOWNLOAD HANDLER
-    // =========================================================================
+    // DOWNLOAD HANDLER
     async function triggerItemDownload(itemId, preferredType = null) {
       const item = findContentById(itemId, preferredType);
       if (!item) return showToast("Item not found.", "error");
@@ -889,7 +785,7 @@
       const dlUrl = getItemDownloadUrl(item);
       if (!dlUrl) {
         navigate(`/app?id=${encodeURIComponent(item.id)}&type=${encodeURIComponent(item.contentType)}`);
-        return showToast("No download link added for this item yet.", "warning");
+        return showToast("No download link added yet.", "warning");
       }
 
       if (state.firebaseReady) {
@@ -905,7 +801,7 @@
           }
           await runTransaction(ref(db, `${item.collectionPath}/${item.id}/downloads`), (curr) => (Number(curr) || 0) + 1);
         } catch (err) {
-          console.warn("Download log warning:", err.message);
+          console.warn("Download log:", err.message);
         }
       }
 
@@ -913,18 +809,12 @@
       showToast(`Downloading ${item.title}...`, "success");
     }
 
-    // =========================================================================
-    // FIREBASE REAL-TIME LISTENERS
-    // =========================================================================
+    // REALTIME LISTENERS & SCHEDULER
     function isUserEditingForm() {
-      const { path } = getCurrentRoute();
-      if (["/login", "/register"].includes(path)) return true;
       const active = document.activeElement;
-      if (active && document.getElementById("app-main")?.contains(active)) {
-        const tag = active.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
-      }
-      return false;
+      if (!active) return false;
+      const tag = active.tagName;
+      return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
     }
 
     function scheduleRender(force = false) {
@@ -943,27 +833,10 @@
       }
 
       const publicNodes = [
-        "apps",
-        "premium_code",
-        "scripts",
-        "pixellab",
-        "ai_prompts",
-        "banners",
-        "users",
-        "reviews",
-        "downloads",
-        "purchases",
-        "notifications",
-        "favorites",
-        "settings"
+        "apps", "premium_code", "scripts", "pixellab", "ai_prompts",
+        "banners", "users", "reviews", "downloads", "purchases",
+        "notifications", "settings"
       ];
-
-      setTimeout(() => {
-        if (!state.hasRenderedOnce) {
-          state.hasRenderedOnce = true;
-          renderRoute(true);
-        }
-      }, 1500);
 
       publicNodes.forEach((nodeName) => {
         onValue(ref(db, nodeName), (snap) => {
@@ -973,9 +846,6 @@
             state.userProfile = state.users[state.currentUser.uid];
             updateDrawerUserUI();
           }
-          scheduleRender(false);
-        }, (err) => {
-          console.warn(`Listener warning (${nodeName}):`, err.message);
           scheduleRender(false);
         });
       });
@@ -1004,14 +874,6 @@
             console.warn("User profile fetch:", err.message);
           }
 
-          onValue(userRef, (snap) => {
-            if (snap.exists()) {
-              state.userProfile = snap.val();
-              state.users[user.uid] = snap.val();
-              updateDrawerUserUI();
-              scheduleRender(false);
-            }
-          });
           onValue(ref(db, `favorites/${user.uid}`), (snap) => {
             state.favorites[user.uid] = snap.val() || {};
             scheduleRender(false);
@@ -1025,52 +887,30 @@
       });
     }
 
-    // =========================================================================
-    // ROUTING SYSTEM (WITH GLOBAL BACK STACK & HOME-ONLY SEARCH BAR)
-    // =========================================================================
+    // HASH SPA ROUTING (PREVENTS 404 ON REFRESH)
     function getCurrentRoute() {
-      const hash = window.location.hash;
-      if (hash && hash.startsWith("#/")) {
-        const clean = hash.slice(1);
-        const [rawPath, queryStr] = clean.split("?");
-        const normPath = (rawPath || "/home").replace(/\/+$/, "") || "/home";
-        const resolvedPath = KNOWN_NON_HOME_ROUTES.has(normPath) ? normPath : "/home";
-        return {
-          path: resolvedPath,
-          params: new URLSearchParams(queryStr || ""),
-          full: resolvedPath + (queryStr ? `?${queryStr}` : "")
-        };
-      }
-      const rawPath = (window.location.pathname || "/home").replace(/\/+$/, "") || "/home";
-      const resolvedPath = KNOWN_NON_HOME_ROUTES.has(rawPath) ? rawPath : "/home";
-      const search = window.location.search || "";
-      return { path: resolvedPath, params: new URLSearchParams(search), full: resolvedPath + search };
+      const hash = window.location.hash || "#/home";
+      const clean = hash.startsWith("#") ? hash.slice(1) : hash;
+      const [rawPath, queryStr] = clean.split("?");
+      const normPath = (rawPath || "/home").replace(/\/+$/, "") || "/home";
+      const resolvedPath = KNOWN_ROUTES.has(normPath) ? normPath : "/home";
+      return {
+        path: resolvedPath,
+        params: new URLSearchParams(queryStr || ""),
+        full: resolvedPath + (queryStr ? `?${queryStr}` : "")
+      };
     }
 
-    function pushRouteHistory(fullUrl) {
-      if (state.routeStack[state.routeStack.length - 1] !== fullUrl) {
-        state.routeStack.push(fullUrl);
-        if (state.routeStack.length > 40) state.routeStack.shift();
-      }
-    }
-
-    function navigate(routeUrl, isBack = false) {
+    function navigate(targetUrl, isBack = false) {
       closeMenuDrawer();
       document.getElementById("search-suggestions").classList.add("hidden");
-      const target = routeUrl.startsWith("/") ? routeUrl : "/" + routeUrl;
-      if (!isBack) pushRouteHistory(target);
-
-      if (window.location.protocol === "file:" || window.location.protocol === "about:" || window.location.protocol === "blob:") {
-        window.location.hash = "#" + target;
-      } else {
-        try {
-          window.history.pushState({}, "", target);
-        } catch {
-          window.location.hash = "#" + target;
-        }
+      const cleanTarget = targetUrl.startsWith("/") ? targetUrl : "/" + targetUrl;
+      if (!isBack) {
+        state.routeStack.push(cleanTarget);
+        if (state.routeStack.length > 30) state.routeStack.shift();
       }
+      window.location.hash = "#" + cleanTarget;
       window.scrollTo({ top: 0, behavior: "smooth" });
-      renderRoute(true);
     }
 
     function goBack() {
@@ -1084,26 +924,13 @@
     }
 
     document.getElementById("global-back-btn").addEventListener("click", goBack);
-    window.addEventListener("popstate", () => renderRoute(true));
     window.addEventListener("hashchange", () => renderRoute(true));
 
     function updateHeaderAndNavUI(path) {
-      const isHome = !KNOWN_NON_HOME_ROUTES.has(path);
-
-      // Search bar ONLY on Home page
-      const searchWrap = document.getElementById("header-search-wrap");
-      searchWrap.classList.toggle("hidden", !isHome);
-      if (!isHome) {
-        document.getElementById("search-suggestions").classList.add("hidden");
-      }
-
-      // Back button completely removed/hidden on Home page; visible on all other pages
+      const isHome = path === "/home";
       const backBtn = document.getElementById("global-back-btn");
-      backBtn.classList.toggle("hidden", isHome);
-      backBtn.classList.toggle("inline-flex", !isHome);
       backBtn.style.display = isHome ? "none" : "inline-flex";
 
-      // Floating bottom nav active states
       document.querySelectorAll(".bottom-nav-btn").forEach((btn) => {
         const tab = btn.dataset.tab;
         const active =
@@ -1119,9 +946,7 @@
       });
     }
 
-    // =========================================================================
-    // SHARED UI CARD RENDERERS (50% APP CARD WIDTH ON MOBILE + BDT ৳ + 3D BTNS)
-    // =========================================================================
+    // UI RENDERERS
     function renderBadge(item) {
       if (isPaidItem(item)) {
         const price = Number(item.price) > 0 ? `৳${escapeHTML(item.price)}` : "PAID";
@@ -1132,10 +957,11 @@
 
     function renderMediaThumb(url, title, sizeClass = "w-14 h-14") {
       const safe = safeUrl(url);
+      const letter = escapeHTML((title || "A")[0].toUpperCase());
       if (safe) {
-        return `<img src="${escapeHTML(safe)}" alt="${escapeHTML(title)}" loading="lazy" class="${sizeClass} rounded-2xl object-cover bg-slate-800 shrink-0 border border-slate-200/20 dark:border-white/10" />`;
+        return `<img src="${escapeHTML(safe)}" alt="${escapeHTML(title)}" loading="lazy" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\\'${sizeClass} rounded-2xl bg-blue-600/20 border border-blue-500/20 flex items-center justify-center font-extrabold text-blue-400\\'>${letter}</div>'" class="${sizeClass} rounded-2xl object-cover bg-slate-800 shrink-0 border border-slate-200/20 dark:border-white/10" />`;
       }
-      return `<div class="${sizeClass} rounded-2xl bg-gradient-to-br from-blue-600/25 to-purple-600/25 border border-blue-500/20 flex items-center justify-center font-extrabold text-blue-500 dark:text-blue-300 shrink-0">${escapeHTML((title || "S")[0].toUpperCase())}</div>`;
+      return `<div class="${sizeClass} rounded-2xl bg-gradient-to-br from-blue-600/25 to-purple-600/25 border border-blue-500/20 flex items-center justify-center font-extrabold text-blue-500 dark:text-blue-300 shrink-0">${letter}</div>`;
     }
 
     function renderAppCard(item, horizontal = false) {
@@ -1223,9 +1049,7 @@
             </div>
           </div>
           <div class="px-3.5 pb-3.5 flex gap-2">
-            <button class="btn-3d flex-1 py-2 rounded-xl text-xs font-bold glass-panel hover:bg-blue-500/10">
-              Details
-            </button>
+            <button class="btn-3d flex-1 py-2 rounded-xl text-xs font-bold glass-panel hover:bg-blue-500/10">Details</button>
             ${hasLink && (!isPaid || unlocked) ? `
               <button data-direct-download="${escapeHTML(item.id)}" data-item-type="${escapeHTML(item.contentType)}"
                 class="btn-3d flex-1 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 inline-flex items-center justify-center gap-1">
@@ -1274,9 +1098,7 @@
       `;
     }
 
-    // =========================================================================
     // HOME VIEW
-    // =========================================================================
     function renderHomeView() {
       const apps = getCollectionItems("app", true);
       const codes = getCollectionItems("code", true);
@@ -1292,7 +1114,7 @@
 
       const featuredAppId = state.settings?.featured_app_id;
       const featuredApps = apps.filter((a) => a.featured === true || a.id === featuredAppId);
-      const trendingApps = [...apps].filter((a) => (Number(a.downloads) || 0) > 0).sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0)).slice(0, 10);
+      const trendingApps = [...apps].sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0)).slice(0, 10);
       const latestApps = [...apps].slice(0, 10);
 
       const catCounts = {};
@@ -1300,10 +1122,9 @@
         if (item.category) catCounts[item.category] = (catCounts[item.category] || 0) + 1;
       });
 
-      const hasAnyContent = allApproved.length > 0 || (bannerEnabled && banners.length > 0);
       let html = `<div class="space-y-7 page-enter">`;
 
-      if (!hasAnyContent) {
+      if (allApproved.length === 0 && banners.length === 0) {
         html += `
           <div class="glass-card rounded-3xl p-8 text-center">
             <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-500/15 text-blue-500 dark:text-blue-400 flex items-center justify-center mb-4">
@@ -1311,31 +1132,9 @@
             </div>
             <h2 class="text-xl font-extrabold">Welcome to Shakib Official Modder</h2>
             <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-2">
-              No admin-approved apps, banners, or coding resources are published in Firebase yet. Content uploaded from the Admin Panel will appear here in real time.
+              All approved apps, games, code, and resources will automatically synchronize here in real time.
             </p>
-            <div class="mt-5 flex flex-wrap justify-center gap-3">
-              ${state.currentUser
-                ? `<button data-nav="/profile" class="btn-3d px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-bold">Go to Profile</button>`
-                : `<button data-nav="/login" class="btn-3d px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-bold">Sign In / Register</button>`}
-            </div>
           </div>
-        `;
-      }
-
-      if (codes.length > 0) {
-        html += `
-          <section>
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
-                <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-500 dark:text-purple-400 flex items-center justify-center">${icon("code", "w-4 h-4")}</span>
-                <span>Premium Code</span>
-              </h2>
-              <button data-nav="/code" class="btn-3d px-3 py-1 rounded-xl bg-blue-500/15 text-xs font-bold text-blue-500 dark:text-blue-400">See all →</button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              ${codes.slice(0, 6).map((c) => renderCodeCard(c)).join("")}
-            </div>
-          </section>
         `;
       }
 
@@ -1358,9 +1157,6 @@
             ${banners.length > 1 ? `
               <button id="banner-prev" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 text-white flex items-center justify-center backdrop-blur hover:bg-black/75">‹</button>
               <button id="banner-next" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 text-white flex items-center justify-center backdrop-blur hover:bg-black/75">›</button>
-              <div class="absolute bottom-3 right-4 flex gap-1.5">
-                ${banners.map((_, idx) => `<button data-banner-dot="${idx}" aria-label="Banner ${idx + 1}" class="banner-dot h-2 rounded-full ${idx === 0 ? "bg-blue-400 w-5" : "bg-white/40 w-2"} transition-all"></button>`).join("")}
-              </div>
             ` : ""}
           </section>
         `;
@@ -1377,7 +1173,7 @@
               <button data-nav="/apps" class="btn-3d px-3 py-1 rounded-xl bg-blue-500/15 text-xs font-bold text-blue-500 dark:text-blue-400">Explore all →</button>
             </div>
             <div class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2 snap-x">
-              ${apps.slice(0, 12).map((a) => renderAppCard(a, true)).join("")}
+              ${apps.slice(0, 10).map((a) => renderAppCard(a, true)).join("")}
             </div>
           </section>
         `;
@@ -1400,6 +1196,23 @@
           </div>
         </section>
       `;
+
+      if (codes.length > 0) {
+        html += `
+          <section>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-500 dark:text-purple-400 flex items-center justify-center">${icon("code", "w-4 h-4")}</span>
+                <span>Premium Code &amp; Templates</span>
+              </h2>
+              <button data-nav="/code" class="btn-3d px-3 py-1 rounded-xl bg-blue-500/15 text-xs font-bold text-blue-500 dark:text-blue-400">See all →</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              ${codes.slice(0, 6).map((c) => renderCodeCard(c)).join("")}
+            </div>
+          </section>
+        `;
+      }
 
       if (featuredApps.length > 0) {
         html += `
@@ -1424,20 +1237,6 @@
             </h2>
             <div class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2 snap-x">
               ${trendingApps.map((a) => renderAppCard(a, true)).join("")}
-            </div>
-          </section>
-        `;
-      }
-
-      if (latestApps.length > 0) {
-        html += `
-          <section>
-            <h2 class="text-base sm:text-lg font-extrabold mb-3 flex items-center gap-2">
-              <span class="text-cyan-500">${icon("sparkles", "w-5 h-5")}</span>
-              <span>Latest Apps</span>
-            </h2>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
-              ${latestApps.map((a) => renderAppCard(a, false)).join("")}
             </div>
           </section>
         `;
@@ -1503,50 +1302,33 @@
       if (count <= 1) return;
       if (state.bannerIndex >= count) state.bannerIndex = 0;
 
-      const updateSlide = () => {
-        const track = document.getElementById("banner-track");
-        if (!track) return;
-        track.style.transform = `translateX(-${state.bannerIndex * 100}%)`;
-        document.querySelectorAll(".banner-dot").forEach((dot, idx) => {
-          const active = idx === state.bannerIndex;
-          dot.classList.toggle("bg-blue-400", active);
-          dot.classList.toggle("w-5", active);
-          dot.classList.toggle("bg-white/40", !active);
-          dot.classList.toggle("w-2", !active);
-        });
-      };
-      updateSlide();
+      const track = document.getElementById("banner-track");
+      if (!track) return;
+      track.style.transform = `translateX(-${state.bannerIndex * 100}%)`;
 
       document.getElementById("banner-prev")?.addEventListener("click", (e) => {
         e.stopPropagation();
         state.bannerIndex = (state.bannerIndex - 1 + count) % count;
-        updateSlide();
+        track.style.transform = `translateX(-${state.bannerIndex * 100}%)`;
       });
       document.getElementById("banner-next")?.addEventListener("click", (e) => {
         e.stopPropagation();
         state.bannerIndex = (state.bannerIndex + 1) % count;
-        updateSlide();
+        track.style.transform = `translateX(-${state.bannerIndex * 100}%)`;
       });
-      document.querySelectorAll("[data-banner-dot]").forEach((dot) => {
-        dot.addEventListener("click", (e) => {
-          e.stopPropagation();
-          state.bannerIndex = Number(dot.dataset.bannerDot);
-          updateSlide();
-        });
-      });
+
       state.bannerTimer = setInterval(() => {
-        if (!document.getElementById("banner-track")) {
+        const curTrack = document.getElementById("banner-track");
+        if (!curTrack) {
           clearInterval(state.bannerTimer);
           return;
         }
         state.bannerIndex = (state.bannerIndex + 1) % count;
-        updateSlide();
+        curTrack.style.transform = `translateX(-${state.bannerIndex * 100}%)`;
       }, 4500);
     }
 
-    // =========================================================================
-    // CATALOG & SEARCH VIEWS
-    // =========================================================================
+    // CATALOG & SEARCH
     function renderCatalogView(typeKey, title, subtitle) {
       let items = getCollectionItems(typeKey, true);
       const selectedCat = state.activeCategory;
@@ -1568,7 +1350,7 @@
               </select>
             </div>
             ${items.length === 0
-              ? `<div class="glass-card rounded-3xl p-8 text-center text-sm text-slate-500 dark:text-slate-400">No admin-approved ${escapeHTML(title.toLowerCase())} available yet.</div>`
+              ? `<div class="glass-card rounded-3xl p-8 text-center text-sm text-slate-500 dark:text-slate-400">No items available under this category.</div>`
               : `<div class="grid ${typeKey === "app" ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"} gap-3.5">
                   ${items.map((item) => typeKey === "app" ? renderAppCard(item, false) : typeKey === "code" ? renderCodeCard(item) : renderGenericResourceCard(item, title)).join("")}
                 </div>`}
@@ -1601,25 +1383,25 @@
       return {
         html: `
           <div class="space-y-5 page-enter">
-            <div>
-              <h1 class="text-xl font-extrabold">Search Results</h1>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                ${q ? `Showing results for "${escapeHTML(q)}"` : ""} ${cat ? `Category: ${escapeHTML(cat)}` : ""} — ${filtered.length} approved item(s)
-              </p>
+            <div class="flex items-center justify-between">
+              <div>
+                <h1 class="text-xl font-extrabold">Search Results</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  ${q ? `Query: "${escapeHTML(q)}"` : ""} ${cat ? `Category: ${escapeHTML(cat)}` : ""} — ${filtered.length} found
+                </p>
+              </div>
             </div>
             ${filtered.length === 0
               ? `<div class="glass-card rounded-3xl p-8 text-center text-sm text-slate-500 dark:text-slate-400">No approved content matched your search.</div>`
               : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                  ${filtered.map((item) => renderGenericResourceCard(item, item.category || CONTENT_COLLECTIONS[item.contentType]?.label || "Item")).join("")}
+                  ${filtered.map((item) => renderGenericResourceCard(item, item.category || "Item")).join("")}
                 </div>`}
           </div>
         `
       };
     }
 
-    // =========================================================================
-    // APP / DOWNLOAD DETAILS PAGE (/app?id=APP_ID)
-    // =========================================================================
+    // APP DETAILS VIEW
     function renderAppDetailsView(params) {
       const id = params.get("id");
       const typeParam = params.get("type");
@@ -1629,7 +1411,6 @@
         return {
           html: `
             <div class="glass-card rounded-3xl p-8 text-center page-enter">
-              <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-500/15 text-slate-400 flex items-center justify-center mb-3">${icon("search", "w-7 h-7")}</div>
               <h2 class="text-lg font-bold">Content Not Found</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">This item does not exist or has been removed.</p>
               <button data-nav="/home" class="btn-3d mt-4 px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Back to Home</button>
@@ -1643,11 +1424,7 @@
         return {
           html: `
             <div class="glass-card rounded-3xl p-8 text-center page-enter border border-amber-500/30">
-              <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center mb-3">${icon("shieldAlert", "w-7 h-7")}</div>
-              <h2 class="text-lg font-extrabold text-amber-500 dark:text-amber-400">Access Denied — Pending Admin Approval</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-2">
-                This content is currently <strong>${escapeHTML(item.status || "pending")}</strong>. Only Admin-approved content can be viewed and downloaded.
-              </p>
+              <h2 class="text-lg font-extrabold text-amber-500">Access Denied — Pending Admin Approval</h2>
               <button data-nav="/home" class="btn-3d mt-5 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Return Home</button>
             </div>
           `
@@ -1655,7 +1432,6 @@
       }
 
       const dev = getDeveloperInfo(item.publisherId, item.developer_name);
-      const isApproved = isApprovedItem(item);
       const isPaid = isPaidItem(item);
       const purchase = isPaid ? getUserPurchaseForContent(item.id) : null;
       const paymentVerified = purchase && (purchase.payment_status === "verified" || purchase.payment_status === "completed");
@@ -1669,19 +1445,10 @@
       const psLink = safeUrl(item.playstore_link);
       const categoryLabel = item.category || CONTENT_COLLECTIONS[item.contentType]?.label || "Apps";
 
-      const userExistingReview = state.currentUser
-        ? Object.entries(state.reviews || {}).find(([, r]) => r && r.appId === item.id && r.userId === state.currentUser.uid)
-        : null;
+      const promptData = item.prompt_content || item.prompt || item.content || "";
 
       let primaryActionHTML = "";
-      if (!isApproved) {
-        primaryActionHTML = `
-          <div class="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 text-xs text-amber-600 dark:text-amber-300 font-semibold flex items-center gap-2.5">
-            ${icon("clock", "w-4 h-4")}
-            <span>Status: ${escapeHTML(item.status || "pending")}. Downloads remain locked until Admin Approval.</span>
-          </div>
-        `;
-      } else if (isPaid && !paymentVerified) {
+      if (isPaid && !paymentVerified) {
         if (purchase && purchase.payment_status === "pending") {
           primaryActionHTML = `
             <div class="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 text-xs text-amber-600 dark:text-amber-300 space-y-1.5">
@@ -1689,316 +1456,121 @@
                 ${icon("clock", "w-4 h-4")}
                 <span>Payment Verification Pending</span>
               </div>
-              <div class="flex flex-wrap items-center gap-2 text-xs">
-                <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 font-bold">${escapeHTML(purchase.payment_method || "bKash/Nagad")}</span>
-                <span class="font-bold">৳${escapeHTML(purchase.amount || item.price || "0")}</span>
-                <span>• TrxID: <code class="bg-black/25 px-1.5 py-0.5 rounded font-bold">${escapeHTML(purchase.transaction_id || "Pending")}</code></span>
-              </div>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">আপনার পেমেন্ট অ্যাডমিন যাচাই করলেই ডাউনলোড বাটন আনলক হয়ে যাবে।</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">TrxID: <strong>${escapeHTML(purchase.transaction_id || "")}</strong>. Admin যাচাই করলেই ডাউনলোড আনলক হয়ে যাবে।</p>
             </div>
           `;
         } else {
-          const priceDisplay = item.price ? `৳${escapeHTML(item.price)}` : "৳0";
           primaryActionHTML = `
-            <div class="space-y-2.5">
-              <button id="buy-now-btn" class="btn-3d w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-pink-600 via-rose-500 to-orange-500 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5">
-                ${icon("crown", "w-5 h-5")}
-                <span>Buy Now — ${priceDisplay} (bKash / Nagad)</span>
-              </button>
-              <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
-                <span class="inline-flex items-center gap-1 text-pink-500 dark:text-pink-400 font-bold">
-                  <span class="w-2 h-2 rounded-full bg-pink-500"></span> bKash Accepted
-                </span>
-                <span>•</span>
-                <span class="inline-flex items-center gap-1 text-orange-500 dark:text-orange-400 font-bold">
-                  <span class="w-2 h-2 rounded-full bg-orange-500"></span> Nagad Accepted
-                </span>
-                <span>•</span>
-                <span class="inline-flex items-center gap-1 text-emerald-500 font-semibold">
-                  ${icon("shieldCheck", "w-3.5 h-3.5")} Instant Unlock After Verification
-                </span>
-              </div>
-            </div>
+            <button id="buy-now-btn" class="btn-3d w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-pink-600 via-rose-500 to-orange-500 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5">
+              ${icon("crown", "w-5 h-5")}
+              <span>Buy Now — ৳${escapeHTML(item.price || "0")} (bKash / Nagad)</span>
+            </button>
           `;
         }
       } else if (hasDownloadLink) {
-        const dlLabel = item.contentType === "app" ? "Download APK" : `Download ${CONTENT_COLLECTIONS[item.contentType]?.label || "File"}`;
         primaryActionHTML = `
-          <div class="space-y-2">
-            ${isPaid && paymentVerified ? `
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 border border-emerald-500/30 text-[11px] font-bold">
-                ${icon("checkCircle", "w-3.5 h-3.5")}
-                <span>Verified Purchase — Download Unlocked</span>
-              </div>
-            ` : ""}
-            <button id="download-btn" class="btn-3d w-full py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5">
-              ${icon("download", "w-5 h-5")}
-              <span>${escapeHTML(dlLabel)}</span>
-            </button>
-          </div>
-        `;
-      } else if (item.contentType !== "prompt") {
-        primaryActionHTML = `
-          <div class="px-4 py-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-500 text-xs font-semibold text-center">
-            Download link not added in Firebase for this item yet.
-          </div>
+          <button id="download-btn" class="btn-3d w-full py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5">
+            ${icon("download", "w-5 h-5")}
+            <span>Download Now</span>
+          </button>
         `;
       }
 
       return {
         html: `
           <div class="space-y-5 page-enter max-w-3xl mx-auto">
-
-            <!-- HERO BANNER + OVERLAPPING ICON & TITLE -->
-            <div>
-              <div class="relative h-48 sm:h-64 rounded-3xl overflow-hidden border border-slate-200/30 dark:border-white/10 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-950 shadow-2xl">
-                ${heroCover
-                  ? `<img src="${escapeHTML(heroCover)}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover ${!item.banner && !item.cover && screenshots.length === 0 ? "blur-md scale-110 opacity-60" : ""}" />`
-                  : `<div class="w-full h-full bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-emerald-500/20"></div>`}
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-slate-950/35"></div>
-
-                <!-- Top-Left Badge (Free / Paid BDT) -->
-                <div class="absolute top-3 left-3 flex items-center gap-2">
-                  ${isPaid
-                    ? `<span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-pink-600 to-orange-500 text-white shadow-lg inline-flex items-center gap-1">${icon("crown", "w-3.5 h-3.5")} <span>${item.price ? "৳" + escapeHTML(item.price) : "PAID"}</span></span>`
-                    : `<span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/90 text-slate-950 shadow-lg">FREE</span>`}
-                  ${!isApproved ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500 text-slate-950 uppercase">${escapeHTML(item.status || "pending")}</span>` : ""}
-                </div>
-
-                <!-- Top-Right Quick Actions (Wishlist + Share) -->
-                <div class="absolute top-3 right-3 flex items-center gap-2">
-                  <button id="fav-toggle-btn" title="${fav ? "Saved in Wishlist" : "Save to Wishlist"}"
-                    class="w-9 h-9 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-white/15 flex items-center justify-center transition ${fav ? "text-rose-500" : "text-white"}">
-                    ${fav ? icon("heartFilled", "w-4 h-4") : icon("heart", "w-4 h-4")}
-                  </button>
-                  <button id="hero-share-btn" title="Share"
-                    class="w-9 h-9 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-white/15 text-white flex items-center justify-center transition">
-                    ${icon("share", "w-4 h-4")}
-                  </button>
-                </div>
-
-                <!-- Center Video Play Button -->
-                ${previewVideo ? `
-                  <a href="${escapeHTML(previewVideo)}" target="_blank" rel="noopener noreferrer" title="Watch Preview Video"
-                    class="btn-3d absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/60 hover:bg-black/80 border-2 border-emerald-400/90 text-white flex items-center justify-center backdrop-blur-md hover:scale-110 transition">
-                    ${icon("playFilled", "w-6 h-6 ml-0.5")}
-                  </a>
-                ` : ""}
+            <div class="relative h-48 sm:h-64 rounded-3xl overflow-hidden border border-slate-200/30 dark:border-white/10 bg-slate-900 shadow-2xl">
+              ${heroCover ? `<img src="${escapeHTML(heroCover)}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover" />` : ""}
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-slate-950/35"></div>
+              <div class="absolute top-3 right-3 flex items-center gap-2">
+                <button id="fav-toggle-btn" class="w-9 h-9 rounded-full bg-black/55 backdrop-blur-md text-white flex items-center justify-center ${fav ? "text-rose-500" : ""}">
+                  ${fav ? icon("heartFilled", "w-4 h-4 text-rose-500") : icon("heart", "w-4 h-4")}
+                </button>
+                <button id="hero-share-btn" class="w-9 h-9 rounded-full bg-black/55 backdrop-blur-md text-white flex items-center justify-center">
+                  ${icon("share", "w-4 h-4")}
+                </button>
               </div>
+              ${previewVideo ? `
+                <a href="${escapeHTML(previewVideo)}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/60 border-2 border-emerald-400 text-white flex items-center justify-center">
+                  ${icon("playFilled", "w-6 h-6 ml-0.5")}
+                </a>
+              ` : ""}
+            </div>
 
-              <!-- Overlapping App Icon + Title + Developer By -->
-              <div class="-mt-10 sm:-mt-12 px-2 relative z-10 flex items-end gap-3.5">
-                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 ring-4 ring-slate-50 dark:ring-obsidian shadow-2xl shrink-0">
-                  ${safeUrl(item.image)
-                    ? `<img src="${escapeHTML(safeUrl(item.image))}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover" />`
-                    : `<div class="w-full h-full bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-2xl font-extrabold text-white">${escapeHTML((item.title || "S")[0].toUpperCase())}</div>`}
-                </div>
-              </div>
-
-              <div class="mt-3 px-1">
-                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">${escapeHTML(item.title)}</h1>
-                <div class="flex flex-wrap items-center gap-2 mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  <span class="inline-flex items-center gap-1.5">
-                    ${icon("user", "w-3.5 h-3.5 text-blue-400")}
-                    <span>Developer By</span>
-                    <span class="font-bold text-slate-700 dark:text-slate-200">${escapeHTML(dev.name)}</span>
-                  </span>
-                  <span>•</span>
-                  <span class="inline-flex items-center gap-1.5 font-medium">
-                    ${icon("folder", "w-3.5 h-3.5 text-amber-400")}
-                    <span>${escapeHTML(categoryLabel)}</span>
-                  </span>
-                </div>
+            <div class="-mt-10 sm:-mt-12 px-2 relative z-10 flex items-end gap-3.5">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 ring-4 ring-slate-50 dark:ring-obsidian shadow-2xl shrink-0">
+                ${renderMediaThumb(item.image, item.title, "w-full h-full")}
               </div>
             </div>
 
-            <!-- 4 STAT CARDS ROW (VERSION | SIZE | DOWNLOADS | RATING) -->
-            <div class="grid grid-cols-4 gap-2 sm:gap-3">
-              <div class="glass-card rounded-2xl py-3 px-2 text-center">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">VERSION</div>
-                <div class="text-xs sm:text-sm font-extrabold mt-1 truncate text-slate-900 dark:text-white">${escapeHTML(item.version || "1.0")}</div>
+            <div class="px-1">
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${escapeHTML(item.title)}</h1>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Developer: <strong>${escapeHTML(dev.name)}</strong> • Category: <strong>${escapeHTML(categoryLabel)}</strong></p>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+              <div class="glass-card rounded-2xl py-3 px-2">
+                <div class="text-[10px] font-bold text-slate-400">VERSION</div>
+                <div class="text-xs sm:text-sm font-extrabold truncate mt-1">${escapeHTML(item.version || "1.0")}</div>
               </div>
-              <div class="glass-card rounded-2xl py-3 px-2 text-center">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">SIZE</div>
-                <div class="text-xs sm:text-sm font-extrabold mt-1 truncate text-slate-900 dark:text-white">${escapeHTML(item.size || "—")}</div>
+              <div class="glass-card rounded-2xl py-3 px-2">
+                <div class="text-[10px] font-bold text-slate-400">SIZE</div>
+                <div class="text-xs sm:text-sm font-extrabold truncate mt-1">${escapeHTML(item.size || "—")}</div>
               </div>
-              <div class="glass-card rounded-2xl py-3 px-2 text-center">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">DOWNLOADS</div>
-                <div class="text-xs sm:text-sm font-extrabold mt-1 text-emerald-500 dark:text-emerald-400">${formatNumber(item.downloads)}</div>
+              <div class="glass-card rounded-2xl py-3 px-2">
+                <div class="text-[10px] font-bold text-slate-400">DOWNLOADS</div>
+                <div class="text-xs sm:text-sm font-extrabold mt-1 text-emerald-400">${formatNumber(item.downloads)}</div>
               </div>
-              <div class="glass-card rounded-2xl py-3 px-2 text-center">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">RATING</div>
-                <div class="text-xs sm:text-sm font-extrabold mt-1 text-emerald-500 dark:text-emerald-400 inline-flex items-center justify-center gap-1">
-                  <span>${item.ratingData.avg > 0 ? item.ratingData.avg : "New"}</span>
-                  ${icon("star", "w-3.5 h-3.5")}
-                </div>
+              <div class="glass-card rounded-2xl py-3 px-2">
+                <div class="text-[10px] font-bold text-slate-400">RATING</div>
+                <div class="text-xs sm:text-sm font-extrabold mt-1 text-amber-400">${item.ratingData.avg > 0 ? item.ratingData.avg : "New"}</div>
               </div>
             </div>
 
-            <!-- PRIMARY DOWNLOAD / BUY BUTTON -->
-            <div>
-              ${primaryActionHTML}
-            </div>
+            <div>${primaryActionHTML}</div>
 
-            <!-- 2-COLUMN SOCIAL / STORE ROW (TELEGRAM | PLAY STORE) -->
             ${(tgLink || psLink) ? `
               <div class="grid ${tgLink && psLink ? "grid-cols-2" : "grid-cols-1"} gap-2.5">
-                ${tgLink ? `
-                  <a href="${escapeHTML(tgLink)}" target="_blank" rel="noopener noreferrer"
-                    class="btn-3d glass-card rounded-2xl py-3 px-4 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 hover:border-sky-500/40">
-                    <span class="w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center">${icon("send", "w-3 h-3")}</span>
-                    <span>Telegram</span>
-                  </a>
-                ` : ""}
-                ${psLink ? `
-                  <a href="${escapeHTML(psLink)}" target="_blank" rel="noopener noreferrer"
-                    class="btn-3d glass-card rounded-2xl py-3 px-4 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 hover:border-emerald-500/40">
-                    <span class="text-emerald-500">${icon("playFilled", "w-4 h-4")}</span>
-                    <span>Play Store</span>
-                  </a>
-                ` : ""}
+                ${tgLink ? `<a href="${escapeHTML(tgLink)}" target="_blank" class="btn-3d glass-card rounded-2xl py-3 text-center font-bold text-xs">Telegram Channel</a>` : ""}
+                ${psLink ? `<a href="${escapeHTML(psLink)}" target="_blank" class="btn-3d glass-card rounded-2xl py-3 text-center font-bold text-xs text-emerald-400">Play Store</a>` : ""}
               </div>
             ` : ""}
 
-            <!-- AI PROMPT CONTENT (IF PROMPT & UNLOCKED) -->
-            ${item.contentType === "prompt" && item.prompt_content && isApproved && (!isPaid || paymentVerified) ? `
+            ${item.contentType === "prompt" && promptData && (!isPaid || paymentVerified) ? `
               <div class="glass-card rounded-3xl p-5">
                 <div class="flex items-center justify-between mb-2">
-                  <h2 class="font-bold text-base flex items-center gap-2">${icon("sparkles", "w-4 h-4 text-purple-400")} AI Prompt Content</h2>
-                  <button id="copy-prompt-btn" class="btn-3d px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold inline-flex items-center gap-1.5">${icon("copy", "w-3.5 h-3.5")} Copy Prompt</button>
+                  <h2 class="font-bold text-sm">AI Prompt Content</h2>
+                  <button id="copy-prompt-btn" class="btn-3d px-3 py-1 rounded-xl bg-purple-600 text-white text-xs font-bold">Copy Prompt</button>
                 </div>
-                <pre id="prompt-content-box" class="whitespace-pre-wrap text-xs sm:text-sm bg-slate-950/90 text-slate-100 rounded-2xl p-4 border border-white/10">${escapeHTML(item.prompt_content)}</pre>
+                <pre class="whitespace-pre-wrap text-xs bg-slate-950 p-4 rounded-xl text-slate-200">${escapeHTML(promptData)}</pre>
               </div>
             ` : ""}
 
-            <!-- SCREENSHOTS SECTION -->
             ${screenshots.length > 0 ? `
-              <section class="space-y-3 pt-1">
-                <h2 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
-                  <span class="text-cyan-400">${icon("image", "w-4 h-4")}</span>
-                  <span>Screenshots</span>
-                </h2>
+              <div class="space-y-2">
+                <h3 class="font-bold text-sm">Screenshots</h3>
                 <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
-                  ${screenshots.map((src) => `
-                    <img data-lightbox="${escapeHTML(src)}" src="${escapeHTML(src)}" alt="App screenshot" loading="lazy"
-                      class="h-60 sm:h-72 w-auto rounded-2xl object-cover cursor-zoom-in border border-slate-200/30 dark:border-white/10 hover:border-emerald-400/60 hover:scale-[1.015] transition shrink-0 shadow-lg" />
-                  `).join("")}
+                  ${screenshots.map((s) => `<img data-lightbox="${escapeHTML(s)}" src="${escapeHTML(s)}" class="h-60 rounded-2xl object-cover cursor-zoom-in shrink-0" />`).join("")}
                 </div>
-              </section>
+              </div>
             ` : ""}
 
-            <!-- DESCRIPTION SECTION -->
-            <section class="space-y-2.5 pt-1">
-              <h2 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
-                <span class="text-amber-400">${icon("fileText", "w-4 h-4")}</span>
-                <span>Description</span>
-              </h2>
-              <div class="glass-card rounded-3xl p-4 sm:p-5">
-                <div id="desc-text" class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300 whitespace-pre-line line-clamp-5">${escapeHTML(item.description || "No description provided.")}</div>
-                ${(item.description || "").length > 180 ? `<button id="toggle-desc-btn" class="mt-2.5 px-3 py-1 rounded-xl bg-emerald-500/15 text-xs font-bold text-emerald-500 dark:text-emerald-400">Read More</button>` : ""}
-              </div>
-            </section>
-
-            <!-- REVIEWS & RATINGS -->
-            <div class="glass-card rounded-3xl p-5 space-y-5">
-              <div>
-                <h2 class="font-bold text-base flex items-center gap-2"><span class="text-amber-400">${icon("star", "w-4 h-4")}</span> Reviews &amp; Ratings</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Average ${item.ratingData.avg || "0.0"} from ${item.ratingData.count} review(s)</p>
-              </div>
-
-              ${state.currentUser ? `
-                <form id="review-form" class="rounded-2xl bg-slate-500/10 border border-slate-200/30 dark:border-white/10 p-4 space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold">${userExistingReview ? "Update your review" : "Rate this item"}</span>
-                    <div id="star-selector" class="flex gap-1 cursor-pointer">
-                      ${[1,2,3,4,5].map((s) => `<button type="button" data-star="${s}" aria-label="${s} stars" class="star-btn text-amber-400 p-0.5">${icon("star", "w-5 h-5")}</button>`).join("")}
-                    </div>
-                  </div>
-                  <input type="hidden" id="review-rating-val" value="${userExistingReview ? userExistingReview[1].rating : 5}" />
-                  <textarea id="review-comment" rows="2" required placeholder="Write your honest feedback..." class="w-full rounded-xl app-input p-3 text-xs focus:outline-none focus:border-blue-500">${userExistingReview ? escapeHTML(userExistingReview[1].comment) : ""}</textarea>
-                  <button type="submit" class="btn-3d px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">${userExistingReview ? "Update Review" : "Submit Review"}</button>
-                </form>
-              ` : `
-                <div class="rounded-2xl bg-blue-500/10 border border-blue-500/20 p-3.5 text-xs flex items-center justify-between">
-                  <span>Sign in to post a rating and review.</span>
-                  <button data-nav="/login" class="btn-3d px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold">Login</button>
-                </div>
-              `}
-
-              <div class="space-y-3">
-                ${item.ratingData.list.length === 0
-                  ? `<p class="text-xs text-slate-500 dark:text-slate-400">No reviews yet. Be the first to review!</p>`
-                  : item.ratingData.list.map((r) => {
-                      const reviewer = state.users?.[r.userId] || {};
-                      const rName = reviewer.name || r.userName || "User";
-                      const rPhoto = reviewer.photo || r.userPhoto || "";
-                      const starsCount = Math.max(1, Math.min(5, Number(r.rating) || 5));
-                      return `
-                        <div class="rounded-2xl bg-slate-500/5 border border-slate-200/40 dark:border-white/5 p-3.5">
-                          <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2.5">
-                              ${renderMediaThumb(rPhoto, rName, "w-8 h-8 rounded-full")}
-                              <div>
-                                <div class="text-xs font-bold">${escapeHTML(rName)}</div>
-                                <div class="text-[10px] text-slate-500 dark:text-slate-400">${formatDate(r.created_at)}</div>
-                              </div>
-                            </div>
-                            <span class="flex items-center gap-0.5 text-amber-400">${Array.from({ length: starsCount }).map(() => icon("star", "w-3 h-3")).join("")}</span>
-                          </div>
-                          <p class="text-xs text-slate-700 dark:text-slate-300 mt-2">${escapeHTML(r.comment)}</p>
-                        </div>
-                      `;
-                    }).join("")}
+            <div class="space-y-2">
+              <h3 class="font-bold text-sm">Description</h3>
+              <div class="glass-card rounded-3xl p-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed">
+                ${escapeHTML(item.description || "No description provided.")}
               </div>
             </div>
           </div>
         `,
         afterRender: () => {
-          // Build a shareable SPA hash-route URL so static hosting opens the
-          // exact product page instead of falling back to Home / Back to Home.
-          const shareUrl = `${window.location.origin}${window.location.pathname}#/app?id=${encodeURIComponent(item.id)}&type=${encodeURIComponent(item.contentType)}`;
-          const shareText = `${item.title} — Check it out on Shakib Official Modder!`;
-
           document.getElementById("hero-share-btn")?.addEventListener("click", async () => {
+            const url = window.location.href;
             if (navigator.share) {
-              try {
-                await navigator.share({ title: item.title, text: shareText, url: shareUrl });
-                return;
-              } catch {}
+              try { await navigator.share({ title: item.title, url }); return; } catch {}
             }
-            const ok = await copyText(shareUrl);
-            showToast(ok ? "Link copied to clipboard!" : "Share unsupported.", ok ? "success" : "warning");
-          });
-
-          document.getElementById("copy-prompt-btn")?.addEventListener("click", async () => {
-            const ok = await copyText(item.prompt_content || "");
-            showToast(ok ? "AI Prompt copied!" : "Copy failed.", ok ? "success" : "error");
-          });
-
-          document.getElementById("toggle-desc-btn")?.addEventListener("click", (e) => {
-            const box = document.getElementById("desc-text");
-            const expanded = !box.classList.contains("line-clamp-5");
-            box.classList.toggle("line-clamp-5", expanded);
-            e.target.textContent = expanded ? "Read More" : "Read Less";
-          });
-
-          document.querySelectorAll("[data-lightbox]").forEach((img) => {
-            img.addEventListener("click", () => {
-              document.getElementById("lightbox-img").src = img.dataset.lightbox;
-              document.getElementById("lightbox-modal").classList.remove("hidden");
-            });
-          });
-
-          document.getElementById("fav-toggle-btn")?.addEventListener("click", async () => {
-            if (!state.currentUser) return navigate("/login");
-            const favRef = ref(db, `favorites/${state.currentUser.uid}/${item.id}`);
-            if (fav) {
-              await remove(favRef);
-              showToast("Removed from wishlist", "info");
-            } else {
-              await set(favRef, { contentType: item.contentType, created_at: Date.now() });
-              showToast("Added to wishlist", "success");
-            }
+            await copyText(url);
+            showToast("Link copied to clipboard!", "success");
           });
 
           document.getElementById("download-btn")?.addEventListener("click", () => {
@@ -2013,199 +1585,118 @@
             openPaymentModal(item);
           });
 
-          const updateStars = (val) => {
-            const input = document.getElementById("review-rating-val");
-            if (input) input.value = val;
-            document.querySelectorAll(".star-btn").forEach((b) => {
-              b.classList.toggle("opacity-30", Number(b.dataset.star) > val);
-            });
-          };
-          updateStars(Number(document.getElementById("review-rating-val")?.value || 5));
-          document.querySelectorAll(".star-btn").forEach((btn) => {
-            btn.addEventListener("click", () => updateStars(Number(btn.dataset.star)));
-          });
-
-          document.getElementById("review-form")?.addEventListener("submit", async (e) => {
-            e.preventDefault();
+          document.getElementById("fav-toggle-btn")?.addEventListener("click", async () => {
             if (!state.currentUser) return navigate("/login");
-            const rating = Number(document.getElementById("review-rating-val").value) || 5;
-            const comment = document.getElementById("review-comment").value.trim();
-            if (!comment) return showToast("Please write a review comment.", "warning");
-
-            const reviewPayload = {
-              userId: state.currentUser.uid,
-              userName: state.userProfile?.name || state.currentUser.displayName || "User",
-              userPhoto: state.userProfile?.photo || state.currentUser.photoURL || "",
-              appId: item.id,
-              rating,
-              comment,
-              created_at: Date.now()
-            };
-            try {
-              if (userExistingReview) {
-                await set(ref(db, `reviews/${userExistingReview[0]}`), reviewPayload);
-                showToast("Review updated!", "success");
-              } else {
-                await push(ref(db, "reviews"), reviewPayload);
-                showToast("Review submitted!", "success");
-              }
-            } catch (err) {
-              showToast(err.message, "error");
+            const favRef = ref(db, `favorites/${state.currentUser.uid}/${item.id}`);
+            if (fav) {
+              await remove(favRef);
+              showToast("Removed from wishlist", "info");
+            } else {
+              await set(favRef, { contentType: item.contentType, created_at: Date.now() });
+              showToast("Added to wishlist", "success");
             }
           });
+
+          document.querySelectorAll("[data-lightbox]").forEach((img) => {
+            img.addEventListener("click", () => {
+              document.getElementById("lightbox-img").src = img.dataset.lightbox;
+              document.getElementById("lightbox-modal").classList.remove("hidden");
+            });
+          });
         }
       };
     }
 
-    // =========================================================================
-    // BANGLADESH PAYMENT MODAL (ONLY bKash & Nagad — BDT ৳)
-    // =========================================================================
-    function getPaymentMethodsInfo(item) {
-      const s = state.settings || {};
-      return {
-        bKash: {
-          name: "bKash",
-          number: item?.bkash_number || s.bkash_number || PAYMENT_CONFIG.bkashNumber,
-          accountType: item?.bkash_type || s.bkash_type || PAYMENT_CONFIG.bkashType,
-          accentClass: "border-pink-500/40 bg-pink-500/10 text-pink-500 dark:text-pink-300",
-          btnActive: "border-pink-500 bg-pink-500/20 text-pink-500 dark:text-pink-300 ring-2 ring-pink-500/30"
-        },
-        Nagad: {
-          name: "Nagad",
-          number: item?.nagad_number || s.nagad_number || PAYMENT_CONFIG.nagadNumber,
-          accountType: item?.nagad_type || s.nagad_type || PAYMENT_CONFIG.nagadType,
-          accentClass: "border-orange-500/40 bg-orange-500/10 text-orange-500 dark:text-orange-300",
-          btnActive: "border-orange-500 bg-orange-500/20 text-orange-500 dark:text-orange-300 ring-2 ring-orange-500/30"
-        }
-      };
-    }
-
+    // PAYMENT MODAL (bKash & Nagad)
     function openPaymentModal(item) {
       const priceBDT = item.price ? escapeHTML(item.price) : "0";
-      const methods = getPaymentMethodsInfo(item);
       let selectedMethod = "bKash";
 
       openModal(`Pay with bKash / Nagad`, `
         <div class="space-y-4 text-sm">
-          <!-- Price Summary -->
-          <div class="rounded-2xl bg-gradient-to-r from-pink-500/10 to-orange-500/10 border border-pink-500/25 p-4">
-            <div class="flex items-center justify-between gap-2 font-bold">
-              <span class="truncate">${escapeHTML(item.title)}</span>
-              <span class="text-base font-extrabold text-amber-500 dark:text-amber-300 shrink-0">৳${priceBDT} BDT</span>
-            </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-              শুধুমাত্র বাংলাদেশী টাকা (৳) — <strong>bKash</strong> অথবা <strong>Nagad</strong> এর মাধ্যমে পেমেন্ট করুন।
-            </p>
+          <div class="rounded-2xl bg-gradient-to-r from-pink-500/10 to-orange-500/10 border border-pink-500/25 p-4 flex justify-between items-center">
+            <span class="font-bold truncate">${escapeHTML(item.title)}</span>
+            <span class="text-base font-extrabold text-amber-400">৳${priceBDT} BDT</span>
           </div>
 
-          <!-- Method Selector -->
-          <div>
-            <label class="block text-xs font-bold mb-2">১. পেমেন্ট মাধ্যম সিলেক্ট করুন (Select Method)</label>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" data-pay-method="bKash"
-                class="btn-3d pay-method-btn rounded-2xl border p-3 text-left flex items-center justify-between ${methods.bKash.btnActive}">
-                <div>
-                  <div class="font-extrabold text-sm">bKash</div>
-                  <div class="text-[10px] opacity-80">বিকাশ পেমেন্ট</div>
-                </div>
-                <span class="w-7 h-7 rounded-xl bg-pink-500 text-white flex items-center justify-center font-extrabold text-xs">৳</span>
-              </button>
-              <button type="button" data-pay-method="Nagad"
-                class="btn-3d pay-method-btn rounded-2xl border border-slate-200/20 dark:border-white/10 p-3 text-left flex items-center justify-between">
-                <div>
-                  <div class="font-extrabold text-sm">Nagad</div>
-                  <div class="text-[10px] opacity-80">নগদ পেমেন্ট</div>
-                </div>
-                <span class="w-7 h-7 rounded-xl bg-orange-500 text-white flex items-center justify-center font-extrabold text-xs">৳</span>
-              </button>
-            </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="pay-select-bkash" class="btn-3d p-3 rounded-2xl border border-pink-500 bg-pink-500/20 text-left font-bold text-xs">bKash (Send Money)</button>
+            <button type="button" id="pay-select-nagad" class="btn-3d p-3 rounded-2xl border border-white/10 text-left font-bold text-xs">Nagad (Send Money)</button>
           </div>
 
-          <!-- Target Number & Instructions Box -->
-          <div id="pay-number-box" class="rounded-2xl border p-4 space-y-2.5 transition"></div>
+          <div id="payment-number-display" class="p-4 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex justify-between items-center">
+            <div>
+              <div class="text-[11px] font-bold text-pink-400">bKash Personal Number:</div>
+              <div class="text-base font-extrabold select-all">${escapeHTML(PAYMENT_CONFIG.bkashNumber)}</div>
+            </div>
+            <button type="button" id="copy-pay-num" class="btn-3d px-3 py-1.5 rounded-xl bg-pink-600 text-white text-xs font-bold">Copy</button>
+          </div>
 
-          <!-- Payment Submission Form -->
-          <form id="payment-request-form" class="space-y-3 pt-1">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold mb-1">আপনার নাম্বার (Sender Number)</label>
-                <input id="sender-number-input" type="tel" required placeholder="01XXXXXXXXX"
-                  class="w-full rounded-xl app-input px-3.5 py-2.5 text-xs focus:outline-none focus:border-pink-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">Transaction ID (TrxID)</label>
-                <input id="tx-id-input" type="text" required placeholder="e.g. BL84K9X2MP"
-                  class="w-full rounded-xl app-input px-3.5 py-2.5 text-xs uppercase focus:outline-none focus:border-pink-500" />
-              </div>
+          <form id="payment-form" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Your Sender Number</label>
+              <input id="sender-num" type="tel" pattern="[0-9]{11}" placeholder="01XXXXXXXXX" required class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
             </div>
-            <div class="rounded-xl bg-amber-500/10 border border-amber-500/20 p-3 text-[11px] text-amber-600 dark:text-amber-300">
-              টাকা পাঠিয়ে TrxID সাবমিট করার পর Admin যাচাই করলেই অটোমেটিক ডাউনলোড আনলক হয়ে যাবে।
+            <div>
+              <label class="block text-xs font-bold mb-1">Transaction ID (TrxID)</label>
+              <input id="trx-id" type="text" placeholder="e.g. BL84K9X2MP" required class="w-full rounded-xl app-input px-3.5 py-2 text-xs uppercase" />
             </div>
-            <button type="submit" class="btn-3d w-full py-3 rounded-xl bg-gradient-to-r from-pink-600 to-orange-500 text-white font-extrabold text-xs">
-              Submit Payment (৳${priceBDT})
+            <button id="submit-pay-btn" type="submit" class="btn-3d w-full py-3 rounded-xl bg-gradient-to-r from-pink-600 to-orange-500 text-white font-extrabold text-xs">
+              Submit Payment
             </button>
           </form>
         </div>
       `);
 
-      const renderMethodBox = () => {
-        const info = methods[selectedMethod];
-        const box = document.getElementById("pay-number-box");
-        if (!box) return;
-        box.className = `rounded-2xl border p-4 space-y-2.5 transition ${info.accentClass}`;
-        const isPlaceholder = !info.number || info.number === "01XXXXXXXXX";
-        box.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold">২. এই ${escapeHTML(info.name)} নাম্বারে ৳${priceBDT} টাকা পাঠান:</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/20">${escapeHTML(info.accountType)}</span>
-          </div>
-          <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-950/60 border border-white/10 px-3.5 py-2.5">
-            <span class="text-base sm:text-lg font-extrabold tracking-wider text-white select-all">${escapeHTML(info.number)}</span>
-            <button type="button" id="copy-pay-num-btn" class="btn-3d px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold inline-flex items-center gap-1 shrink-0">
-              ${icon("copy", "w-3.5 h-3.5")}
-              <span>Copy</span>
-            </button>
-          </div>
-          ${isPlaceholder ? `
-            <p class="text-[11px] text-amber-400 font-semibold">
-              (অ্যাডমিন নোট: Firebase settings/bkash_number বা settings/nagad_number অথবা কোডের PAYMENT_CONFIG-এ আপনার আসল নাম্বার সেট করুন)
-            </p>
-          ` : ""}
-          <ol class="text-[11px] space-y-1 opacity-90 list-decimal list-inside">
-            <li>আপনার <strong>${escapeHTML(info.name)}</strong> অ্যাপ ওপেন করে <strong>${escapeHTML(info.accountType)}</strong> অপশনে যান।</li>
-            <li>উপরের <strong>${escapeHTML(info.number)}</strong> নাম্বারে ঠিক <strong>৳${priceBDT}</strong> টাকা পাঠান।</li>
-            <li>টাকা পাঠানোর পর পাওয়া <strong>TrxID</strong> এবং আপনার নাম্বার নিচে দিয়ে Submit করুন।</li>
-          </ol>
-        `;
+      const bkBtn = document.getElementById("pay-select-bkash");
+      const ngBtn = document.getElementById("pay-select-nagad");
+      const numBox = document.getElementById("payment-number-display");
 
-        document.getElementById("copy-pay-num-btn")?.addEventListener("click", async () => {
-          const ok = await copyText(info.number);
-          showToast(ok ? `${info.name} number copied!` : "Copy failed.", ok ? "success" : "error");
+      const updateMethodUI = () => {
+        if (selectedMethod === "bKash") {
+          bkBtn.className = "btn-3d p-3 rounded-2xl border border-pink-500 bg-pink-500/20 text-left font-bold text-xs";
+          ngBtn.className = "btn-3d p-3 rounded-2xl border border-white/10 text-left font-bold text-xs opacity-75";
+          numBox.className = "p-4 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex justify-between items-center";
+          numBox.innerHTML = `
+            <div>
+              <div class="text-[11px] font-bold text-pink-400">bKash Personal:</div>
+              <div class="text-base font-extrabold">${escapeHTML(PAYMENT_CONFIG.bkashNumber)}</div>
+            </div>
+            <button type="button" id="copy-pay-num" class="btn-3d px-3 py-1.5 rounded-xl bg-pink-600 text-white text-xs font-bold">Copy</button>
+          `;
+        } else {
+          ngBtn.className = "btn-3d p-3 rounded-2xl border border-orange-500 bg-orange-500/20 text-left font-bold text-xs";
+          bkBtn.className = "btn-3d p-3 rounded-2xl border border-white/10 text-left font-bold text-xs opacity-75";
+          numBox.className = "p-4 rounded-2xl bg-orange-500/10 border border-orange-500/30 flex justify-between items-center";
+          numBox.innerHTML = `
+            <div>
+              <div class="text-[11px] font-bold text-orange-400">Nagad Personal:</div>
+              <div class="text-base font-extrabold">${escapeHTML(PAYMENT_CONFIG.nagadNumber)}</div>
+            </div>
+            <button type="button" id="copy-pay-num" class="btn-3d px-3 py-1.5 rounded-xl bg-orange-600 text-white text-xs font-bold">Copy</button>
+          `;
+        }
+        document.getElementById("copy-pay-num")?.addEventListener("click", () => {
+          const num = selectedMethod === "bKash" ? PAYMENT_CONFIG.bkashNumber : PAYMENT_CONFIG.nagadNumber;
+          copyText(num);
+          showToast(`${selectedMethod} number copied!`, "success");
         });
       };
 
-      renderMethodBox();
+      bkBtn.addEventListener("click", () => { selectedMethod = "bKash"; updateMethodUI(); });
+      ngBtn.addEventListener("click", () => { selectedMethod = "Nagad"; updateMethodUI(); });
+      updateMethodUI();
 
-      document.querySelectorAll(".pay-method-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectedMethod = btn.dataset.payMethod;
-          document.querySelectorAll(".pay-method-btn").forEach((b) => {
-            const m = b.dataset.payMethod;
-            if (m === selectedMethod) {
-              b.className = `btn-3d pay-method-btn rounded-2xl border p-3 text-left flex items-center justify-between ${methods[m].btnActive}`;
-            } else {
-              b.className = `btn-3d pay-method-btn rounded-2xl border border-slate-200/20 dark:border-white/10 p-3 text-left flex items-center justify-between opacity-75`;
-            }
-          });
-          renderMethodBox();
-        });
-      });
-
-      document.getElementById("payment-request-form").addEventListener("submit", async (e) => {
+      document.getElementById("payment-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const senderNumber = document.getElementById("sender-number-input").value.trim();
-        const txId = document.getElementById("tx-id-input").value.trim();
-        if (!senderNumber || !txId) return;
+        const submitBtn = document.getElementById("submit-pay-btn");
+        if (submitBtn.disabled) return;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+
+        const sender = document.getElementById("sender-num").value.trim();
+        const trx = document.getElementById("trx-id").value.trim();
+
         try {
           await push(ref(db, "purchases"), {
             userId: state.currentUser.uid,
@@ -2213,23 +1704,23 @@
             contentType: item.contentType,
             payment_method: selectedMethod,
             currency: "BDT",
-            sender_number: senderNumber,
-            transaction_id: txId,
+            sender_number: sender,
+            transaction_id: trx,
             amount: item.price || "0",
             payment_status: "pending",
             created_at: Date.now()
           });
           closeModal();
-          showToast(`${selectedMethod} payment submitted — awaiting Admin verification.`, "info");
+          showToast("Payment submitted! Admin will verify soon.", "success");
         } catch (err) {
           showToast(err.message, "error");
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit Payment";
         }
       });
     }
 
-    // =========================================================================
-    // AUTHENTICATION VIEWS (/login, /register) — EMAIL & PASSWORD ONLY
-    // =========================================================================
+    // AUTH VIEWS
     function renderAuthView(isRegister = false) {
       if (state.currentUser) {
         navigate("/profile");
@@ -2239,45 +1730,36 @@
       return {
         html: `
           <div class="max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-7 page-enter">
-            <div class="text-center mb-6">
-              <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center mb-3 shadow-glow">
-                ${icon("zap", "w-7 h-7")}
-              </div>
-              <h1 class="text-xl font-extrabold">${isRegister ? "Create Account" : "Welcome Back"}</h1>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sign in to Shakib Official Modder</p>
-            </div>
-
-            <form id="email-auth-form" class="space-y-3">
+            <h1 class="text-xl font-extrabold text-center mb-4">${isRegister ? "Create Account" : "Sign In"}</h1>
+            <form id="auth-form" class="space-y-3">
               ${isRegister ? `
                 <div>
-                  <label class="block text-xs font-semibold mb-1">Full Name</label>
-                  <input id="auth-name" type="text" required placeholder="Your full name" class="w-full rounded-xl app-input px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
+                  <label class="block text-xs font-semibold mb-1">Name</label>
+                  <input id="auth-name" type="text" required placeholder="Your full name" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
                 </div>
               ` : ""}
               <div>
                 <label class="block text-xs font-semibold mb-1">Email</label>
-                <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl app-input px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
+                <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
               </div>
               <div>
                 <label class="block text-xs font-semibold mb-1">Password</label>
-                <input id="auth-password" type="password" required minlength="6" placeholder="••••••" class="w-full rounded-xl app-input px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
+                <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
               </div>
-              <button type="submit" class="btn-3d w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-sm">
-                ${isRegister ? "Create Account" : "Sign In"}
+              <button type="submit" class="btn-3d w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs mt-2">
+                ${isRegister ? "Register" : "Sign In"}
               </button>
             </form>
-
-            <p class="text-center text-xs text-slate-500 dark:text-slate-400 mt-5">
+            <div class="text-center text-xs mt-4">
               ${isRegister
-                ? `Already have an account? <button data-nav="/login" class="btn-3d px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-500 dark:text-blue-400 font-bold ml-1">Login</button>`
-                : `Don't have an account? <button data-nav="/register" class="btn-3d px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-500 dark:text-blue-400 font-bold ml-1">Register</button>`}
-            </p>
+                ? `Already have an account? <button data-nav="/login" class="text-blue-500 font-bold ml-1">Login</button>`
+                : `Need an account? <button data-nav="/register" class="text-blue-500 font-bold ml-1">Register</button>`}
+            </div>
           </div>
         `,
         afterRender: () => {
-          document.getElementById("email-auth-form")?.addEventListener("submit", async (e) => {
+          document.getElementById("auth-form")?.addEventListener("submit", async (e) => {
             e.preventDefault();
-            if (!state.firebaseReady) return showToast("Firebase not configured.", "error");
             const email = document.getElementById("auth-email").value.trim();
             const pass = document.getElementById("auth-password").value;
             try {
@@ -2295,7 +1777,7 @@
                 showToast("Account created!", "success");
               } else {
                 await signInWithEmailAndPassword(auth, email, pass);
-                showToast("Logged in successfully!", "success");
+                showToast("Signed in!", "success");
               }
               navigate("/home");
             } catch (err) {
@@ -2306,99 +1788,52 @@
       };
     }
 
-    // =========================================================================
-    // PROFILE VIEW (/profile)
-    // =========================================================================
+    // PROFILE VIEW
     function renderProfileView() {
       if (!state.currentUser) {
         return {
           html: `
             <div class="max-w-md mx-auto glass-card rounded-3xl p-8 text-center page-enter">
-              <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-3">
-                ${icon("user", "w-8 h-8")}
-              </div>
-              <h1 class="text-xl font-extrabold">Guest Mode</h1>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sign in to access your downloads, wishlist, reviews, and updates.</p>
-              <div class="mt-5 flex gap-3 justify-center">
-                <button data-nav="/login" class="btn-3d px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Login</button>
-                <button data-nav="/register" class="btn-3d px-5 py-2.5 rounded-xl glass-panel text-xs font-bold">Register</button>
+              <h2 class="text-xl font-extrabold">Guest Mode</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sign in to sync your downloads and wishlist.</p>
+              <div class="mt-4 flex gap-3 justify-center">
+                <button data-nav="/login" class="btn-3d px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Login</button>
+                <button data-nav="/register" class="btn-3d px-5 py-2 rounded-xl glass-panel text-xs font-bold">Register</button>
               </div>
             </div>
           `
         };
       }
 
-      const profile = state.userProfile || {};
-      const role = profile.role || "user";
-
+      const p = state.userProfile || {};
       return {
         html: `
-          <div class="space-y-6 page-enter">
-            <div class="glass-card rounded-3xl p-6">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-center gap-4">
-                  ${renderMediaThumb(profile.photo || state.currentUser.photoURL, profile.name || "User", "w-16 h-16 rounded-full")}
-                  <div>
-                    <h1 class="text-lg font-extrabold">${escapeHTML(profile.name || state.currentUser.displayName || "User")}</h1>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHTML(profile.email || state.currentUser.email)}</p>
-                    <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-500/20 text-blue-500 dark:text-blue-400 border border-blue-500/30">Role: ${escapeHTML(role)}</span>
-                  </div>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                  <button id="logout-btn" class="btn-3d px-4 py-2 rounded-xl bg-rose-500/15 text-rose-500 dark:text-rose-400 border border-rose-500/30 text-xs font-bold inline-flex items-center gap-1.5">${icon("logout", "w-3.5 h-3.5")} Logout</button>
+          <div class="space-y-5 page-enter">
+            <div class="glass-card rounded-3xl p-5 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                ${renderMediaThumb(p.photo || state.currentUser.photoURL, p.name || "User", "w-14 h-14 rounded-full")}
+                <div>
+                  <h2 class="font-extrabold text-base">${escapeHTML(p.name || state.currentUser.displayName || "User")}</h2>
+                  <p class="text-xs text-slate-400">${escapeHTML(p.email || state.currentUser.email)}</p>
                 </div>
               </div>
+              <button id="logout-btn" class="btn-3d px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold">Logout</button>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <button data-nav="/my_apps" class="btn-3d glass-card rounded-2xl p-4 text-left">
-                <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center mb-2">${icon("box", "w-5 h-5")}</div>
                 <div class="font-bold text-xs">My Apps</div>
               </button>
               <button data-nav="/downloads" class="btn-3d glass-card rounded-2xl p-4 text-left">
-                <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center mb-2">${icon("download", "w-5 h-5")}</div>
-                <div class="font-bold text-xs">Download History</div>
+                <div class="font-bold text-xs">Downloads</div>
               </button>
               <button data-nav="/updates" class="btn-3d glass-card rounded-2xl p-4 text-left">
-                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-2">${icon("refresh", "w-5 h-5")}</div>
-                <div class="font-bold text-xs">App Updates</div>
+                <div class="font-bold text-xs">Updates</div>
               </button>
               <button data-nav="/favorites" class="btn-3d glass-card rounded-2xl p-4 text-left">
-                <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center mb-2">${icon("heartFilled", "w-5 h-5")}</div>
                 <div class="font-bold text-xs">Wishlist</div>
               </button>
             </div>
-
-            <form id="edit-profile-form" class="glass-card rounded-3xl p-5 space-y-4">
-              <h2 class="font-bold text-base">Edit Profile &amp; Contact Info</h2>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-semibold mb-1">Display Name</label>
-                  <input id="prof-name" type="text" value="${escapeHTML(profile.name || "")}" required class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold mb-1">Username</label>
-                  <input id="prof-username" type="text" value="${escapeHTML(profile.username || "")}" placeholder="shakib_dev" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold mb-1">Telegram Link</label>
-                  <input id="prof-telegram" type="url" value="${escapeHTML(profile.telegram || "")}" placeholder="https://t.me/username" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold mb-1">WhatsApp Number</label>
-                  <input id="prof-whatsapp" type="text" value="${escapeHTML(profile.whatsapp || "")}" placeholder="+8801XXXXXXXXX" class="w-full rounded-xl app-input px-3.5 py-2 text-xs" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold mb-1">Bio</label>
-                <textarea id="prof-bio" rows="2" class="w-full rounded-xl app-input px-3.5 py-2 text-xs">${escapeHTML(profile.bio || "")}</textarea>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold mb-1">Profile Photo (Upload via imgbb)</label>
-                <input id="prof-photo-file" type="file" accept="image/*" class="text-xs text-slate-500 dark:text-slate-400" />
-              </div>
-              <button type="submit" class="btn-3d px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Save Profile</button>
-            </form>
           </div>
         `,
         afterRender: () => {
@@ -2407,259 +1842,36 @@
             showToast("Signed out.", "info");
             navigate("/home");
           });
-
-          document.getElementById("edit-profile-form")?.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            let photoUrl = profile.photo || state.currentUser.photoURL || "";
-            const file = document.getElementById("prof-photo-file").files[0];
-            if (file) {
-              try {
-                showToast("Uploading photo to imgbb...", "info");
-                photoUrl = await uploadToImgBB(file);
-              } catch (err) {
-                return showToast(err.message, "error");
-              }
-            }
-            try {
-              await update(ref(db, `users/${state.currentUser.uid}`), {
-                name: document.getElementById("prof-name").value.trim(),
-                username: document.getElementById("prof-username").value.trim(),
-                telegram: document.getElementById("prof-telegram").value.trim(),
-                whatsapp: document.getElementById("prof-whatsapp").value.trim(),
-                bio: document.getElementById("prof-bio").value.trim(),
-                photo: photoUrl
-              });
-              showToast("Profile updated!", "success");
-            } catch (err) {
-              showToast(err.message, "error");
-            }
-          });
         }
       };
     }
 
-    // =========================================================================
-    // MY APPS, DOWNLOADS, UPDATES, FAVORITES
-    // =========================================================================
-    function renderMyAppsView() {
-      if (!state.currentUser) {
-        navigate("/login");
-        return { html: "" };
-      }
-      const uid = state.currentUser.uid;
-
-      const dedupedDownloadsMap = new Map();
-      Object.values(state.downloads || {})
-        .filter((d) => d && d.userId === uid)
-        .forEach((d) => {
-          const prev = dedupedDownloadsMap.get(d.contentId);
-          if (!prev || (d.created_at || 0) > (prev.created_at || 0)) {
-            dedupedDownloadsMap.set(d.contentId, d);
-          }
-        });
-
-      const userDownloads = Array.from(dedupedDownloadsMap.values())
-        .map((d) => ({ ...d, item: findContentById(d.contentId, d.contentType) }))
-        .filter((d) => d.item && isApprovedItem(d.item));
-
-      return {
-        html: `
-          <div class="space-y-6 page-enter">
-            <div>
-              <h1 class="text-xl font-extrabold">My Apps</h1>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Your downloaded and installed apps</p>
-            </div>
-
-            <section class="space-y-3">
-              <h2 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Installed / Downloaded Apps (${userDownloads.length})</h2>
-              ${userDownloads.length === 0
-                ? `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-500 dark:text-slate-400">You haven't downloaded any apps yet.</div>`
-                : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    ${userDownloads.map((d) => renderGenericResourceCard(d.item, CONTENT_COLLECTIONS[d.item.contentType]?.label || "App")).join("")}
-                  </div>`}
-            </section>
-          </div>
-        `
-      };
-    }
-
-    function renderDownloadsView() {
-      if (!state.currentUser) {
-        navigate("/login");
-        return { html: "" };
-      }
-      const uid = state.currentUser.uid;
-      const dls = Object.values(state.downloads || {})
-        .filter((d) => d && d.userId === uid)
-        .sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
-
-      const purchases = Object.values(state.purchases || {})
-        .filter((p) => p && p.userId === uid)
-        .sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
-
-      return {
-        html: `
-          <div class="space-y-6 page-enter">
-            <h1 class="text-xl font-extrabold">My Downloads &amp; Purchases</h1>
-
-            <section class="space-y-2.5">
-              <h2 class="text-sm font-bold text-slate-500 dark:text-slate-400">Paid Purchases Status (bKash / Nagad)</h2>
-              ${purchases.length === 0
-                ? `<p class="text-xs text-slate-500 dark:text-slate-400">No purchase records.</p>`
-                : purchases.map((p) => {
-                    const item = findContentById(p.contentId, p.contentType);
-                    return `
-                      <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
-                        <div>
-                          <div class="font-bold text-sm">${escapeHTML(item?.title || p.contentId)}</div>
-                          <div class="text-[11px] text-slate-500 dark:text-slate-400">
-                            ${escapeHTML(p.payment_method || "bKash/Nagad")} • ৳${escapeHTML(p.amount || "0")} • TrxID: ${escapeHTML(p.transaction_id)}
-                            ${p.sender_number ? ` • From: ${escapeHTML(p.sender_number)}` : ""}
-                            • ${formatDate(p.created_at)}
-                          </div>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${p.payment_status === "verified" || p.payment_status === "completed" ? "bg-emerald-500/20 text-emerald-500" : "bg-amber-500/20 text-amber-500"}">
-                          ${escapeHTML(p.payment_status)}
-                        </span>
-                      </div>
-                    `;
-                  }).join("")}
-            </section>
-
-            <section class="space-y-2.5">
-              <h2 class="text-sm font-bold text-slate-500 dark:text-slate-400">Download History</h2>
-              ${dls.length === 0
-                ? `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-500 dark:text-slate-400">No download history found.</div>`
-                : dls.map((d) => {
-                    const item = findContentById(d.contentId, d.contentType);
-                    if (!item) return "";
-                    return `
-                      <div data-nav="/app?id=${encodeURIComponent(item.id)}&type=${encodeURIComponent(item.contentType)}" class="glass-card rounded-2xl p-3.5 flex items-center justify-between cursor-pointer">
-                        <div class="flex items-center gap-3">
-                          ${renderMediaThumb(item.image, item.title, "w-11 h-11")}
-                          <div>
-                            <div class="font-bold text-sm">${escapeHTML(item.title)}</div>
-                            <div class="text-[11px] text-slate-500 dark:text-slate-400">v${escapeHTML(d.version || item.version || "1.0")} • ${formatDate(d.created_at)}</div>
-                          </div>
-                        </div>
-                        <button class="btn-3d px-3 py-1 rounded-xl bg-blue-500/15 text-xs font-bold text-blue-500 dark:text-blue-400">Open →</button>
-                      </div>
-                    `;
-                  }).join("")}
-            </section>
-          </div>
-        `
-      };
-    }
-
-    function renderUpdatesView() {
-      if (!state.currentUser) {
-        return {
-          html: `<div class="glass-card rounded-3xl p-8 text-center page-enter"><p class="text-sm">Sign in to check updates for your downloaded apps.</p><button data-nav="/login" class="btn-3d mt-4 px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Login</button></div>`
-        };
-      }
-      const uid = state.currentUser.uid;
-      const latestMap = {};
-      Object.values(state.downloads || {})
-        .filter((d) => d && d.userId === uid)
-        .forEach((d) => {
-          if (!latestMap[d.contentId] || (d.created_at || 0) > (latestMap[d.contentId].created_at || 0)) {
-            latestMap[d.contentId] = d;
-          }
-        });
-
-      const updatesAvailable = Object.values(latestMap)
-        .map((d) => ({ dl: d, item: findContentById(d.contentId, d.contentType) }))
-        .filter(({ dl, item }) => item && isApprovedItem(item) && item.version && dl.version && item.version !== dl.version);
-
-      return {
-        html: `
-          <div class="space-y-4 page-enter">
-            <h1 class="text-xl font-extrabold">Available Updates</h1>
-            ${updatesAvailable.length === 0
-              ? `<div class="glass-card rounded-3xl p-8 text-center text-sm text-slate-500 dark:text-slate-400 flex flex-col items-center gap-2">${icon("checkCircle", "w-8 h-8 text-emerald-500")}<span>All your downloaded apps are up to date!</span></div>`
-              : updatesAvailable.map(({ dl, item }) => `
-                  <div data-nav="/app?id=${encodeURIComponent(item.id)}&type=${encodeURIComponent(item.contentType)}" class="glass-card rounded-2xl p-4 flex items-center justify-between cursor-pointer">
-                    <div class="flex items-center gap-3">
-                      ${renderMediaThumb(item.image, item.title, "w-12 h-12")}
-                      <div>
-                        <h3 class="font-bold text-sm">${escapeHTML(item.title)}</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Installed v${escapeHTML(dl.version)} → <span class="text-emerald-500 font-bold">New v${escapeHTML(item.version)}</span></p>
-                      </div>
-                    </div>
-                    <button data-direct-download="${escapeHTML(item.id)}" data-item-type="${escapeHTML(item.contentType)}" class="btn-3d px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold">Update</button>
-                  </div>
-                `).join("")}
-          </div>
-        `
-      };
-    }
-
-    function renderFavoritesView() {
-      if (!state.currentUser) {
-        navigate("/login");
-        return { html: "" };
-      }
-      const favMap = state.favorites?.[state.currentUser.uid] || {};
-      const items = Object.entries(favMap)
-        .map(([id, meta]) => findContentById(id, meta?.contentType))
-        .filter((i) => i && isApprovedItem(i));
-
-      return {
-        html: `
-          <div class="space-y-4 page-enter">
-            <h1 class="text-xl font-extrabold flex items-center gap-2">${icon("heartFilled", "w-5 h-5 text-rose-500")} Saved Wishlist</h1>
-            ${items.length === 0
-              ? `<div class="glass-card rounded-3xl p-8 text-center text-sm text-slate-500 dark:text-slate-400">Your wishlist is empty.</div>`
-              : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">${items.map((i) => renderGenericResourceCard(i, CONTENT_COLLECTIONS[i.contentType]?.label || "Saved")).join("")}</div>`}
-          </div>
-        `
-      };
-    }
-
-    // =========================================================================
-    // MAIN ROUTER DISPATCHER
-    // =========================================================================
-    function renderRoute(force = false) {
-      const { path, params, full } = getCurrentRoute();
-      if (state.routeStack.length === 0) pushRouteHistory(full);
+    // DISPATCHER
+    function renderRoute() {
+      const { path, params } = getCurrentRoute();
       updateHeaderAndNavUI(path);
 
-      if (path === "/search") {
-        const qVal = params.get("q") || "";
-        const sInput = document.getElementById("global-search-input");
-        if (sInput && document.activeElement !== sInput) {
-          sInput.value = qVal;
-          document.getElementById("clear-search-btn")?.classList.toggle("hidden", !qVal);
-        }
-      }
-
       let result;
-      if (path === "/apps") result = renderCatalogView("app", "All Apps", "Admin-approved Android apps, tools & mods");
-      else if (path === "/code") result = renderCatalogView("code", "Premium Code", "Source code & website templates");
-      else if (path === "/scripts") result = renderCatalogView("script", "Premium Scripts", "Automation & utility scripts");
-      else if (path === "/pixellab") result = renderCatalogView("pixellab", "PixelLab PLP Files", "Editable PixelLab design templates");
-      else if (path === "/ai_prompt") result = renderCatalogView("prompt", "AI Prompts", "Curated prompts for AI workflows");
+      if (path === "/apps") result = renderCatalogView("app", "All Apps", "Curated and verified Android apps");
+      else if (path === "/code") result = renderCatalogView("code", "Premium Code", "Source code and templates");
+      else if (path === "/scripts") result = renderCatalogView("script", "Scripts", "Automation tools");
+      else if (path === "/pixellab") result = renderCatalogView("pixellab", "PixelLab PLP", "Design assets");
+      else if (path === "/ai_prompt") result = renderCatalogView("prompt", "AI Prompts", "Curated AI Prompts");
       else if (path === "/app") result = renderAppDetailsView(params);
       else if (path === "/search") result = renderSearchView(params);
       else if (path === "/login") result = renderAuthView(false);
       else if (path === "/register") result = renderAuthView(true);
       else if (path === "/profile") result = renderProfileView();
-      else if (path === "/my_apps") result = renderMyAppsView();
-      else if (path === "/downloads") result = renderDownloadsView();
-      else if (path === "/updates") result = renderUpdatesView();
-      else if (path === "/favorites") result = renderFavoritesView();
       else result = renderHomeView();
 
-      if (!result) return;
       const main = document.getElementById("app-main");
-      main.innerHTML = result.html;
-      if (typeof result.afterRender === "function") result.afterRender();
+      if (result && main) {
+        main.innerHTML = result.html;
+        if (typeof result.afterRender === "function") result.afterRender();
+      }
     }
 
-    // =========================================================================
-    // GLOBAL EVENT DELEGATION (DIRECT DOWNLOAD CHECKED BEFORE NAVIGATION)
-    // =========================================================================
+    // GLOBAL EVENTS
     document.addEventListener("click", (e) => {
       const directDlTarget = e.target.closest("[data-direct-download]");
       if (directDlTarget) {
@@ -2679,60 +1891,28 @@
       const catTarget = e.target.closest("[data-cat-filter]");
       if (catTarget) {
         navigate(`/search?cat=${encodeURIComponent(catTarget.dataset.catFilter)}`);
-        return;
-      }
-
-      const bannerTarget = e.target.closest("[data-banner-link]");
-      if (bannerTarget && bannerTarget.dataset.bannerLink) {
-        const parsed = safeBannerLink(bannerTarget.dataset.bannerLink);
-        if (parsed && parsed.type === "external") {
-          window.open(parsed.href, "_blank", "noopener,noreferrer");
-        } else if (parsed && parsed.type === "internal") {
-          navigate(parsed.href);
-        }
       }
     });
 
-    // Live Search (Home Page Only — Mic Removed)
+    // SEARCH INPUT LOGIC
     const searchInput = document.getElementById("global-search-input");
-    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const clearBtn = document.getElementById("clear-search-btn");
     const suggestionsBox = document.getElementById("search-suggestions");
-
-    clearSearchBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      clearSearchBtn.classList.add("hidden");
-      suggestionsBox.classList.add("hidden");
-      searchInput.focus();
-    });
 
     searchInput.addEventListener("input", () => {
       const q = searchInput.value.trim().toLowerCase();
-      clearSearchBtn.classList.toggle("hidden", !q);
+      clearBtn.classList.toggle("hidden", !q);
       if (!q) {
         suggestionsBox.classList.add("hidden");
-        suggestionsBox.innerHTML = "";
         return;
       }
-      const matches = getAllApprovedItems().filter((item) => {
-        const dev = getDeveloperInfo(item.publisherId, item.developer_name);
-        return (
-          (item.title || "").toLowerCase().includes(q) ||
-          (item.category || "").toLowerCase().includes(q) ||
-          (dev.name || "").toLowerCase().includes(q)
-        );
-      }).slice(0, 6);
-
+      const matches = getAllApprovedItems().filter((item) => (item.title || "").toLowerCase().includes(q)).slice(0, 5);
       if (matches.length === 0) {
-        suggestionsBox.innerHTML = `<div class="p-3.5 text-xs text-slate-500 dark:text-slate-400">No approved matches found. Press Enter to search all.</div>`;
+        suggestionsBox.innerHTML = `<div class="p-3 text-xs text-slate-400">Press enter to search all.</div>`;
       } else {
-        suggestionsBox.innerHTML = matches.map((item) => `
-          <button data-nav="/app?id=${encodeURIComponent(item.id)}&type=${encodeURIComponent(item.contentType)}" class="no-3d w-full px-3.5 py-2.5 flex items-center gap-3 hover:bg-blue-500/10 text-left transition">
-            ${renderMediaThumb(item.image, item.title, "w-9 h-9")}
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold truncate">${escapeHTML(item.title)}</div>
-              <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHTML(item.category || CONTENT_COLLECTIONS[item.contentType]?.label)}</div>
-            </div>
-            ${renderBadge(item)}
+        suggestionsBox.innerHTML = matches.map((m) => `
+          <button data-nav="/app?id=${encodeURIComponent(m.id)}&type=${encodeURIComponent(m.contentType)}" class="w-full p-2.5 flex items-center gap-2 hover:bg-blue-500/10 text-left text-xs font-bold truncate">
+            ${escapeHTML(m.title)}
           </button>
         `).join("");
       }
@@ -2742,161 +1922,63 @@
     searchInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
-        const q = searchInput.value.trim();
         suggestionsBox.classList.add("hidden");
-        navigate(`/search?q=${encodeURIComponent(q)}`);
+        navigate(`/search?q=${encodeURIComponent(searchInput.value.trim())}`);
       }
     });
 
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest("#global-search-input") && !e.target.closest("#search-suggestions")) {
-        suggestionsBox.classList.add("hidden");
-      }
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearBtn.classList.add("hidden");
+      suggestionsBox.classList.add("hidden");
     });
 
-    // Three Dot Menu Drawer
-    const drawerOverlay = document.getElementById("menu-drawer-overlay");
-    const drawer = document.getElementById("menu-drawer");
-
-    function renderStaticDrawerMenus() {
-      document.getElementById("drawer-main-links").innerHTML = `
-        <button data-nav="/home" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-500/10 hover:bg-blue-500/15 text-left">${icon("home", "w-4 h-4 text-blue-500")}<span>Home</span></button>
-        <button data-nav="/apps" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-500/10 hover:bg-blue-500/15 text-left">${icon("apps", "w-4 h-4 text-cyan-500")}<span>Apps</span></button>
-        <button data-nav="/scripts" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-500/10 hover:bg-blue-500/15 text-left">${icon("script", "w-4 h-4 text-indigo-400")}<span>Scripts</span></button>
-        <button data-nav="/pixellab" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-500/10 hover:bg-blue-500/15 text-left">${icon("palette", "w-4 h-4 text-pink-400")}<span>PixelLab PLP File</span></button>
-        <button data-nav="/ai_prompt" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-500/10 hover:bg-blue-500/15 text-left">${icon("sparkles", "w-4 h-4 text-violet-400")}<span>AI Prompt</span></button>
-        <button data-nav="/code" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-500/10 hover:bg-blue-500/15 text-left">${icon("code", "w-4 h-4 text-purple-400")}<span>Premium Code</span></button>
-      `;
-    }
-    renderStaticDrawerMenus();
-
-    function openMenuDrawer() {
-      updateDrawerUserUI();
-      drawerOverlay.classList.remove("hidden");
-      requestAnimationFrame(() => drawer.classList.remove("translate-x-full"));
-    }
-    function closeMenuDrawer() {
-      if (drawerOverlay.classList.contains("hidden")) return;
-      drawer.classList.add("translate-x-full");
-      setTimeout(() => drawerOverlay.classList.add("hidden"), 250);
-    }
-
-    document.getElementById("menu-btn").addEventListener("click", openMenuDrawer);
-    document.getElementById("close-menu-btn").addEventListener("click", closeMenuDrawer);
-    drawerOverlay.addEventListener("click", (e) => { if (e.target === drawerOverlay) closeMenuDrawer(); });
-
+    // DRAWER
     function updateDrawerUserUI() {
       const box = document.getElementById("drawer-user-box");
-      const accLinks = document.getElementById("drawer-account-links");
-
+      const links = document.getElementById("drawer-account-links");
       if (state.currentUser) {
-        const p = state.userProfile || {};
-        box.innerHTML = `
-          <div class="flex items-center gap-3">
-            ${renderMediaThumb(p.photo || state.currentUser.photoURL, p.name || "U", "w-11 h-11 rounded-full")}
-            <div class="min-w-0">
-              <div class="text-sm font-bold truncate">${escapeHTML(p.name || state.currentUser.displayName || "User")}</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHTML(p.email || state.currentUser.email)}</div>
-            </div>
-          </div>
+        box.innerHTML = `<div class="text-xs font-bold">${escapeHTML(state.currentUser.email)}</div>`;
+        links.innerHTML = `
+          <button data-nav="/profile" class="w-full text-left p-2 rounded-xl hover:bg-blue-500/10 text-xs font-bold">Profile</button>
         `;
-        accLinks.innerHTML = `
-          <button data-nav="/my_apps" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-500/10 hover:bg-blue-500/15 text-left">${icon("box", "w-4 h-4 text-blue-500")}<span>My Apps</span></button>
-          <button data-nav="/downloads" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-500/10 hover:bg-blue-500/15 text-left">${icon("download", "w-4 h-4 text-cyan-500")}<span>My Downloads</span></button>
-          <button data-nav="/updates" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-500/10 hover:bg-blue-500/15 text-left">${icon("refresh", "w-4 h-4 text-emerald-500")}<span>Updates</span></button>
-          <button id="drawer-logout-btn" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 dark:text-rose-400 text-left">${icon("logout", "w-4 h-4")}<span>Logout</span></button>
-        `;
-        document.getElementById("drawer-logout-btn")?.addEventListener("click", async () => {
-          await signOut(auth);
-          closeMenuDrawer();
-          showToast("Logged out", "info");
-          navigate("/home");
-        });
       } else {
-        box.innerHTML = `
-          <div class="text-xs font-bold text-emerald-500 dark:text-emerald-400 mb-1 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-            <span>Guest Mode • Sign In</span>
-          </div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">Unlock downloads, reviews &amp; wishlist.</p>
-        `;
-        accLinks.innerHTML = `
-          <button data-nav="/login" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-500/10 hover:bg-blue-500/15 text-left">${icon("login", "w-4 h-4 text-blue-500")}<span>Login</span></button>
-          <button data-nav="/register" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-500/10 hover:bg-blue-500/15 text-left">${icon("userPlus", "w-4 h-4 text-purple-500")}<span>Register</span></button>
-          <button data-nav="/updates" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-500/10 hover:bg-blue-500/15 text-left">${icon("refresh", "w-4 h-4 text-emerald-500")}<span>Updates</span></button>
+        box.innerHTML = `<div class="text-xs text-slate-400">Guest User</div>`;
+        links.innerHTML = `
+          <button data-nav="/login" class="w-full text-left p-2 rounded-xl hover:bg-blue-500/10 text-xs font-bold">Login</button>
         `;
       }
     }
 
-    // Notification Center
-    function getUserNotifications() {
-      const uid = state.currentUser?.uid;
-      return Object.entries(state.notifications || {})
-        .map(([id, n]) => ({ id, ...n }))
-        .filter((n) => n.userId === "all" || (uid && n.userId === uid))
-        .sort((a, b) => (Number(b.created_at) || 0) - (Number(a.created_at) || 0));
+    function openMenuDrawer() {
+      document.getElementById("menu-drawer-overlay").classList.remove("hidden");
+      requestAnimationFrame(() => document.getElementById("menu-drawer").classList.remove("translate-x-full"));
     }
+    function closeMenuDrawer() {
+      document.getElementById("menu-drawer").classList.add("translate-x-full");
+      setTimeout(() => document.getElementById("menu-drawer-overlay").classList.add("hidden"), 200);
+    }
+    document.getElementById("menu-btn").addEventListener("click", openMenuDrawer);
+    document.getElementById("close-menu-btn").addEventListener("click", closeMenuDrawer);
 
+    // NOTIFICATIONS
     function updateNotifUI() {
-      const list = getUserNotifications();
-      const unread = list.filter((n) => !n.read).length;
-      const badge = document.getElementById("notif-badge");
-      if (unread > 0) {
-        badge.textContent = unread > 99 ? "99+" : unread;
-        badge.classList.remove("hidden");
-        badge.classList.add("flex");
-      } else {
-        badge.classList.add("hidden");
-        badge.classList.remove("flex");
-      }
-
-      const container = document.getElementById("notif-list");
-      if (list.length === 0) {
-        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 dark:text-slate-400">No notifications yet.</div>`;
-      } else {
-        container.innerHTML = list.map((n) => `
-          <div data-notif-read="${escapeHTML(n.id)}" class="p-3 rounded-xl hover:bg-slate-500/10 cursor-pointer transition ${n.read ? "opacity-60" : "bg-blue-500/5"}">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-xs">${escapeHTML(n.title)}</span>
-              ${!n.read ? `<span class="w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>` : ""}
+      const list = Object.entries(state.notifications || {}).map(([id, n]) => ({ id, ...n }));
+      document.getElementById("notif-badge").classList.toggle("hidden", list.length === 0);
+      document.getElementById("notif-badge").textContent = list.length;
+      document.getElementById("notif-list").innerHTML = list.length === 0
+        ? `<div class="p-5 text-center text-xs text-slate-400">No notifications.</div>`
+        : list.map((n) => `
+            <div class="p-3 text-xs">
+              <div class="font-bold">${escapeHTML(n.title || "Notice")}</div>
+              <div class="text-slate-400 mt-0.5">${escapeHTML(n.message || "")}</div>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${escapeHTML(n.message)}</p>
-            <div class="text-[10px] text-slate-400 mt-1">${formatDate(n.created_at)}</div>
-          </div>
-        `).join("");
-      }
+          `).join("");
     }
+    document.getElementById("notif-btn").addEventListener("click", () => document.getElementById("notif-modal").classList.remove("hidden"));
+    document.getElementById("close-notif-btn").addEventListener("click", () => document.getElementById("notif-modal").classList.add("hidden"));
 
-    document.getElementById("notif-btn").addEventListener("click", () => {
-      updateNotifUI();
-      document.getElementById("notif-modal").classList.remove("hidden");
-    });
-    document.getElementById("close-notif-btn").addEventListener("click", () => {
-      document.getElementById("notif-modal").classList.add("hidden");
-    });
-    document.getElementById("notif-modal").addEventListener("click", (e) => {
-      if (e.target.id === "notif-modal") e.target.classList.add("hidden");
-    });
-    document.getElementById("notif-list").addEventListener("click", async (e) => {
-      const row = e.target.closest("[data-notif-read]");
-      if (row && state.firebaseReady) {
-        try {
-          await update(ref(db, `notifications/${row.dataset.notifRead}`), { read: true });
-        } catch {}
-      }
-    });
-    document.getElementById("mark-all-read-btn").addEventListener("click", async () => {
-      if (!state.firebaseReady) return;
-      const list = getUserNotifications().filter((n) => !n.read);
-      for (const n of list) {
-        try {
-          await update(ref(db, `notifications/${n.id}`), { read: true });
-        } catch {}
-      }
-      showToast("All notifications marked as read", "success");
-    });
-
-    // General Modal & Lightbox
+    // MODAL & LIGHTBOX
     function openModal(title, bodyHTML) {
       document.getElementById("app-modal-title").textContent = title;
       document.getElementById("app-modal-body").innerHTML = bodyHTML;
@@ -2906,20 +1988,9 @@
       document.getElementById("app-modal").classList.add("hidden");
     }
     document.getElementById("close-app-modal").addEventListener("click", closeModal);
-    document.getElementById("app-modal").addEventListener("click", (e) => {
-      if (e.target.id === "app-modal") closeModal();
-    });
-    document.getElementById("close-lightbox").addEventListener("click", () => {
-      document.getElementById("lightbox-modal").classList.add("hidden");
-    });
-    document.getElementById("lightbox-modal").addEventListener("click", (e) => {
-      if (e.target.id === "lightbox-modal") e.target.classList.add("hidden");
-    });
+    document.getElementById("close-lightbox").addEventListener("click", () => document.getElementById("lightbox-modal").classList.add("hidden"));
 
-    // =========================================================================
-    // BOOTSTRAP
-    // =========================================================================
-    updateDrawerUserUI();
+    // INIT
     attachRealtimeListeners();
   </script>
 </body>
